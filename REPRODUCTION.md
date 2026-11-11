@@ -1,0 +1,86 @@
+# Reproduction record
+
+## Rebuild of 10 November 2026
+
+**What was done.** The four pipelines were copied to an empty directory without any of their outputs: code, raw
+inputs, and the three font files only (no `data/processed`, `data/interim`, `figures`, or generated `tex`). They were
+rebuilt there with each pipeline's `run_all.sh` and compared, file by file, with the outputs held before and with the
+four separate repositories as they stood on 3 November 2026. The outputs in this repository are those of that rebuild.
+`tools/rebuild_check.sh` packages the same steps.
+
+**Machine.** Linux x86_64, two cores, 7 GB; Python 3.13.18 with the versions in `requirements.txt`; pdfTeX 1.40.25
+(TeX Live 2023). The smoke chain was built from the 123 daily grids. No network access was used.
+
+**Time.** 1 h 33 min from first start to last end, with three chains running side by side. By chain, under that
+contention: measles 51 min (engine 14, its re-run for the sensitivity table 9, stress test 26); smoke 72 min (engine
+21, stress test 50); heat 35 min (engine 13, stress test 22); norovirus 42 min (engines 24, stress test 18). Run one
+after another, as `run_all.sh` does, expect two to three hours.
+
+### Result
+
+Every file the rebuild produced was compared with its counterpart (`tools/compare_trees.py`).
+
+| | identical bytes | identical content | equal to rounding | different | not produced by the rebuild |
+|---|---|---|---|---|---|
+| against the outputs held before the rebuild | 167 | 35 | 7 | 0 | 1 |
+| after adopting the rebuild and rerunning every step downstream of the forecast archives | 209 | 0 | 0 | 0 | 0 |
+
+- *Identical content*: a PDF or PNG with the same text, fonts, and pixels (the PDFs differ in their creation date), or a
+  gzip file whose decompressed bytes agree.
+- *Equal to rounding*: seven intermediate files of the measles chain (`forecast_scenarios.csv`, `forecast_skill.csv`,
+  `importation_by_country.csv`, `importation_landscape.csv`, `stress_scenarios.csv`, and two JSON summaries) differ
+  from the copies made on another machine in the fifteenth significant digit of a few sums (largest relative
+  difference 1e-14). The forecast archive itself (`forecasts_all.csv.gz`, 125 MB uncompressed) is identical byte for
+  byte, and no printed digit depends on the difference.
+- *Not produced by the rebuild*: `AQI26_Retrospective/data/processed/champion_all_h.csv.gz`, a file of 15 October
+  that no script writes (removed).
+- The second row is the test of the `--downstream` mode and of determinism on one machine: rerunning every step
+  downstream of the forecast archives reproduced all 209 output files byte for byte, figures included.
+
+The counts cover the 209 files that the pipelines generate. The comparison of that day also covered the measles
+chain's standalone documents, which have since left the repository: four source files in its `tex/` folder, identical
+because they are copied and not generated, and two compiled PDFs, built by a separate option. With them the first row
+read 171, 35, 7, 0, and 3, and the second 213.
+
+### Against the four repositories as they stood on 3 November
+
+| chain | identical bytes | identical content | equal to rounding | different | new | not rebuilt |
+|---|---|---|---|---|---|---|
+| measles (`WC26`) | 46 | 24 | 6 | 2 | 0 | 0 |
+| smoke (`AQI26`) | 36 | 11 | 0 | 1 | 0 | 1 |
+| heat (`HEAT26`) | 28 | 8 | 0 | 7 | 1 | 0 |
+| norovirus (`NORO26`) | 24 | 11 | 0 | 2 | 2 | 0 |
+
+The measles row leaves out the same six files of its standalone documents. The file not rebuilt in the smoke row is
+the orphan above. Every file counted as different was changed on purpose (`CHANGELOG.md`):
+
+- The four `tex/numbers.tex`. The 921 macro lines of the earlier files are reproduced exactly, except four in the
+  heat chain (below); 127 lines are appended (the persistence records, the episode counts, the all-origins index by
+  month, the Paralympic scenario).
+- Heat, the correction of the joint flag (the smoke flags are now read from the smoke chain, not from a copy of
+  22 October): `\heatSiteDaysJointFc` 414 to 410, `\heatJointFalse` 48 to 44, `\heatExposedJointFc` 361 to 358,
+  `\heatExposedJointFalse` 43 to 40; with them `tex/tab_joint.tex`, `site_days.csv`, `event_days.csv`,
+  `heat_timeline.pdf` and `.png` (three false-alarm ticks fewer on the smoke rows), and `summary.json`.
+- `summary.json` (norovirus) and `summary_numbers.json` (measles), which gained the new records.
+
+Every other macro file, every table, and every map source is identical byte for byte: the four `numbers_stress.tex`,
+all `tab_*.tex` but `tab_joint.tex`, and the measles chain's `map_*.tex`. Every figure but `heat_timeline` has the
+text, fonts, and pixels of the earlier one.
+
+## Check of 10 November 2026 (evening), in this repository
+
+When the pipelines moved into this repository, the measles chain's standalone documents and the option that compiled
+them were removed, and a comment that the chain writes at the head of `tex/map_colors.tex` was reworded. Every step
+downstream of the forecast archives was then rerun here (`bash run_all.sh --downstream`, 66 seconds) and the result
+compared with the outputs of the rebuild above: 208 of 209 output files are identical byte for byte, figures
+included, and the 209th is `map_colors.tex`, which differs in that comment line and nothing else. The five checks of
+`tools/check.py` pass. The steps upstream of the forecast archives (data, forecasts, sensitivity re-run, stress tests)
+were not touched by the move and were not rerun.
+
+## What this does not show
+
+The rebuild ran on one kind of machine, the same kind as the original runs. The seven files that agree only to
+rounding show that sums can differ in the last digit across processors; the fonts and plotting defaults are now fixed
+in the repository, but a different operating system, BLAS, or library version has not been tried. The raw inputs were
+taken as given: the fetch scripts were not run, and the public sources may have changed since the files were
+downloaded (each pipeline records the dates and hashes).

@@ -218,3 +218,14 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ---------------------------------------------------------------------------------------------------------------
+# PHIA
+# ---------------------------------------------------------------------------------------------------------------
+# run logs (the rule *.log above covers them too) and by-products of the two map compilations of the measles chain
+logs/
+pipelines/*/tex/*.aux
+pipelines/*/tex/*.out
+.DS_Store
+# scratch copy made by tools/rebuild_check.sh when it is pointed inside the repository
+PHIA_rebuild_check/
