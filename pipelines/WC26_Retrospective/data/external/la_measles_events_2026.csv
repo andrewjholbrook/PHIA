@@ -1,0 +1,8 @@
+date,kind,place,first_reported,source,note
+2026-06-11,airport_exposure,Los Angeles International (LAX),2026-06-18,"Georgetown/MedStar HSOC World Cup situation report of 2026-06-18 (LAC DPH exposure notice)","traveller with measles transited the airport on the exposure date"
+2026-06-17,airport_exposure,Hollywood Burbank (BUR),2026-06-25,"HSOC situation report of 2026-06-25 (LAC DPH exposure notice)",""
+2026-06-18,airport_exposure,Hollywood Burbank (BUR),2026-06-25,"HSOC situation report of 2026-06-25 (LAC DPH exposure notice)",""
+2026-06-21,wastewater_detection,Los Angeles metropolitan sewershed,2026-06-26,"HSOC situation report of 2026-06-26 (WastewaterSCAN)","first of two consecutive sampling-day detections; no local case tied"
+2026-06-22,wastewater_detection,Los Angeles metropolitan sewershed,2026-06-26,"HSOC situation report of 2026-06-26 (WastewaterSCAN)","second detection"
+2026-07-03,airport_exposure,Los Angeles International (LAX),2026-07-09,"HSOC situation report of 2026-07-09 (LAC DPH exposure notice)",""
+2026-07-16,airport_exposure,Los Angeles International (LAX),2026-07-22,"HSOC situation report of 2026-07-22 (LAC DPH exposure notice)",""

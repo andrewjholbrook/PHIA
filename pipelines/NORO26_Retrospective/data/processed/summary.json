@@ -1,0 +1,399 @@
+{
+ "n_plants": 6,
+ "n_samples": 3429,
+ "n_weeks": 195,
+ "first_sample": "2023-01-23",
+ "last_sample": "2026-10-18",
+ "calendar": [
+  "2023-01-23",
+  "2026-10-12"
+ ],
+ "analysis": [
+  "2025-01-06",
+  "2026-10-12"
+ ],
+ "filled_weeks": 5,
+ "below_lod": 0,
+ "decision_forecast": "mix_softmax",
+ "decision_name": "softmax-weighted mixture of the twenty-four models",
+ "selection": {
+  "decision_forecast": "mix_softmax",
+  "rule": "auto: lowest MALE at the decision horizon over the selection year's targets",
+  "selection_window": [
+   "2024-01-01",
+   "2024-12-30"
+  ],
+  "n_selection_forecasts": 318,
+  "selection_ranking": [
+   {
+    "model": "mix_softmax",
+    "MALE": 0.3971,
+    "MAE": 6406163.7625,
+    "cov": 0.7893
+   },
+   {
+    "model": "mix_invsq",
+    "MALE": 0.3976,
+    "MAE": 6390522.3673,
+    "cov": 0.7799
+   },
+   {
+    "model": "mean_all",
+    "MALE": 0.3985,
+    "MAE": 6444124.8034,
+    "cov": 0.7893
+   },
+   {
+    "model": "median_all",
+    "MALE": 0.4001,
+    "MAE": 6424374.6266,
+    "cov": 0.7956
+   },
+   {
+    "model": "M1",
+    "MALE": 0.4178,
+    "MAE": 6452973.4413,
+    "cov": 0.7956
+   },
+   {
+    "model": "mix_top3",
+    "MALE": 0.421,
+    "MAE": 6628757.497,
+    "cov": 0.7925
+   },
+   {
+    "model": "champion",
+    "MALE": 0.4275,
+    "MAE": 6554643.5647,
+    "cov": 0.8113
+   }
+  ]
+ },
+ "dec_male": 0.405777959703115,
+ "pers_male": 0.4582525396999373,
+ "champ_male": 0.4209946997459901,
+ "oracle_male": 0.3913630128294994,
+ "dec_cov": 77.95698924731182,
+ "dec_cov_aci": 78.13620071684588,
+ "dec_beats": 60.0358422939068,
+ "dec_male_h1": 0.3763741358783459,
+ "pers_male_h1": 0.4275736676819043,
+ "dec_male_h3": 0.4289799289774363,
+ "pers_male_h3": 0.4859035384504027,
+ "dec_male_pmmov": 0.3568976073716532,
+ "pers_male_pmmov": 0.3982574415675862,
+ "n_forecasts": 558,
+ "gain_pct": 11.45101782331257,
+ "all": {
+  "n": 558,
+  "obs_high": 117,
+  "obs_act": 64,
+  "flags": 124,
+  "flags_act": 57,
+  "hit": 95,
+  "false": 29,
+  "miss": 22,
+  "quiet": 412,
+  "hit_esc": 115,
+  "false_esc": 97,
+  "miss_esc": 2,
+  "hit_fixed": 62,
+  "false_fixed": 23,
+  "miss_fixed": 24,
+  "obs_high_fixed": 86,
+  "hit_short": 103,
+  "false_short": 46,
+  "miss_short": 47,
+  "obs_high_short": 150,
+  "flags_short": 149,
+  "max_obs": 70821837.57040636,
+  "max_obs_week": "2025-01-20"
+ },
+ "la": {
+  "n": 186,
+  "obs_high": 37,
+  "obs_act": 18,
+  "flags": 38,
+  "flags_act": 15,
+  "hit": 28,
+  "false": 10,
+  "miss": 9,
+  "quiet": 139,
+  "hit_esc": 36,
+  "false_esc": 30,
+  "miss_esc": 1,
+  "hit_fixed": 15,
+  "false_fixed": 8,
+  "miss_fixed": 9,
+  "obs_high_fixed": 24,
+  "hit_short": 34,
+  "false_short": 13,
+  "miss_short": 18,
+  "obs_high_short": 52,
+  "flags_short": 47,
+  "max_obs": 65267375.94434772,
+  "max_obs_week": "2025-01-06"
+ },
+ "focus": {
+  "n": 93,
+  "obs_high": 15,
+  "obs_act": 7,
+  "flags": 17,
+  "flags_act": 6,
+  "hit": 10,
+  "false": 7,
+  "miss": 5,
+  "quiet": 71,
+  "hit_esc": 15,
+  "false_esc": 20,
+  "miss_esc": 0,
+  "hit_fixed": 6,
+  "false_fixed": 4,
+  "miss_fixed": 6,
+  "obs_high_fixed": 12,
+  "hit_short": 13,
+  "false_short": 10,
+  "miss_short": 11,
+  "obs_high_short": 24,
+  "flags_short": 23,
+  "max_obs": 65267375.94434772,
+  "max_obs_week": "2025-01-06"
+ },
+ "focus_plant": "hyperion",
+ "focus_name": "Hyperion Water Reclamation Plant",
+ "focus_episodes": 6,
+ "focus_episodes_flagged_first": 2,
+ "focus_episodes_flagged_any": 2,
+ "windows": {
+  "world_cup": {
+   "n": 36,
+   "obs_high": 0,
+   "obs_act": 0,
+   "flags": 0,
+   "flags_act": 0,
+   "hit": 0,
+   "false": 0,
+   "miss": 0,
+   "quiet": 36,
+   "hit_esc": 0,
+   "false_esc": 8,
+   "miss_esc": 0,
+   "hit_fixed": 0,
+   "false_fixed": 0,
+   "miss_fixed": 0,
+   "obs_high_fixed": 0,
+   "hit_short": 0,
+   "false_short": 0,
+   "miss_short": 0,
+   "obs_high_short": 0,
+   "flags_short": 0,
+   "max_obs": 13003553.904057603,
+   "max_obs_week": "2026-06-08",
+   "window": "world_cup",
+   "plant": "all",
+   "highest_band_fc": NaN,
+   "highest_band_obs": NaN
+  },
+  "olympic": {
+   "n": 18,
+   "obs_high": 0,
+   "obs_act": 0,
+   "flags": 0,
+   "flags_act": 0,
+   "hit": 0,
+   "false": 0,
+   "miss": 0,
+   "quiet": 18,
+   "hit_esc": 0,
+   "false_esc": 0,
+   "miss_esc": 0,
+   "hit_fixed": 0,
+   "false_fixed": 0,
+   "miss_fixed": 0,
+   "obs_high_fixed": 0,
+   "hit_short": 0,
+   "false_short": 0,
+   "miss_short": 1,
+   "obs_high_short": 1,
+   "flags_short": 0,
+   "max_obs": 11221122.852318317,
+   "max_obs_week": "2026-07-13",
+   "window": "olympic",
+   "plant": "all",
+   "highest_band_fc": NaN,
+   "highest_band_obs": NaN
+  },
+  "paralympic": {
+   "n": 18,
+   "obs_high": 0,
+   "obs_act": 0,
+   "flags": 0,
+   "flags_act": 0,
+   "hit": 0,
+   "false": 0,
+   "miss": 0,
+   "quiet": 18,
+   "hit_esc": 0,
+   "false_esc": 0,
+   "miss_esc": 0,
+   "hit_fixed": 0,
+   "false_fixed": 0,
+   "miss_fixed": 0,
+   "obs_high_fixed": 0,
+   "hit_short": 0,
+   "false_short": 0,
+   "miss_short": 0,
+   "obs_high_short": 0,
+   "flags_short": 0,
+   "max_obs": 8729530.692549016,
+   "max_obs_week": "2026-08-17",
+   "window": "paralympic",
+   "plant": "all",
+   "highest_band_fc": NaN,
+   "highest_band_obs": NaN
+  },
+  "analysis": {
+   "n": 558,
+   "obs_high": 117,
+   "obs_act": 64,
+   "flags": 124,
+   "flags_act": 57,
+   "hit": 95,
+   "false": 29,
+   "miss": 22,
+   "quiet": 412,
+   "hit_esc": 115,
+   "false_esc": 97,
+   "miss_esc": 2,
+   "hit_fixed": 62,
+   "false_fixed": 23,
+   "miss_fixed": 24,
+   "obs_high_fixed": 86,
+   "hit_short": 103,
+   "false_short": 46,
+   "miss_short": 47,
+   "obs_high_short": 150,
+   "flags_short": 149,
+   "max_obs": 70821837.57040636,
+   "max_obs_week": "2025-01-20",
+   "window": "analysis",
+   "plant": "all",
+   "highest_band_fc": NaN,
+   "highest_band_obs": NaN
+  }
+ },
+ "windows_la": {
+  "world_cup": {
+   "obs_high": 0,
+   "flags": 0,
+   "hit": 0,
+   "false": 0,
+   "miss": 0,
+   "n": 12
+  },
+  "olympic": {
+   "obs_high": 0,
+   "flags": 0,
+   "hit": 0,
+   "false": 0,
+   "miss": 0,
+   "n": 6
+  },
+  "paralympic": {
+   "obs_high": 0,
+   "flags": 0,
+   "hit": 0,
+   "false": 0,
+   "miss": 0,
+   "n": 6
+  },
+  "analysis": {
+   "obs_high": 37,
+   "flags": 38,
+   "hit": 28,
+   "false": 10,
+   "miss": 9,
+   "n": 186
+  }
+ },
+ "fixed_thresholds": {
+  "hyperion": {
+   "verify": 15608522.285685504,
+   "act": 31696878.780131828
+  },
+  "jwpcp": {
+   "verify": 20782264.399699718,
+   "act": 34464806.25409924
+  },
+  "pointloma": {
+   "verify": 20085954.546264075,
+   "act": 41254441.72397631
+  },
+  "ontario": {
+   "verify": 16280827.44318602,
+   "act": 25286228.74051149
+  },
+  "riverside": {
+   "verify": 19049507.66186066,
+   "act": 28278068.238214985
+  },
+  "indio": {
+   "verify": 19541043.126625404,
+   "act": 32571542.56290551
+  }
+ },
+ "persistence": {
+  "all": {
+   "hit": 94,
+   "false": 32,
+   "miss": 23,
+   "quiet": 409,
+   "hit_esc": 114,
+   "false_esc": 114,
+   "miss_esc": 3
+  },
+  "la": {
+   "hit": 27,
+   "false": 13,
+   "miss": 10,
+   "quiet": 136,
+   "hit_esc": 35,
+   "false_esc": 36,
+   "miss_esc": 2
+  },
+  "focus": {
+   "hit": 9,
+   "false": 8,
+   "miss": 6,
+   "quiet": 70,
+   "hit_esc": 14,
+   "false_esc": 23,
+   "miss_esc": 1
+  }
+ },
+ "focus_episodes_pers_flagged_first": 2,
+ "episodes_all": {
+  "n": 28,
+  "flagged_first": 14,
+  "pers_flagged_first": 14,
+  "flagged_first_not_pers": 0,
+  "at_period_start": 6,
+  "flagged_first_at_period_start": 6,
+  "long": 15,
+  "long_flagged_first": 10,
+  "long_pers_flagged_first": 10
+ },
+ "games_union": {
+  "n": 66,
+  "obs_high": 0,
+  "flags": 0,
+  "hit": 0,
+  "false": 0,
+  "miss": 0,
+  "obs_high_short": 1,
+  "flags_short": 0,
+  "hit_short": 0,
+  "false_short": 0,
+  "miss_short": 1
+ }
+}

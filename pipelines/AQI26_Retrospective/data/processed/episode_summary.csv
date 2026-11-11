@@ -1,0 +1,3 @@
+episode_id,episode,start,end,advisory_issued,advisory_title,max_obs,max_obs_loc,max_obs_day,locdays_usg_obs,locdays_usg_fc,locdays_usg_esc,first_usg_day,first_flag_target,first_flag_issue,hits,false_alarms,misses,events,events_flagged,events_usg,lead_advisory_vs_first_usg_days,lead_fc_vs_first_usg_days
+A,Boyle Heights structure fire (cold-storage warehouse),2026-06-17,2026-06-24,2026-06-17,South Coast AQMD Issues Particle Pollution Advisory Due to Structure Fire in Boyle Heights,107.0,"Fairplex, Pomona",2026-06-20,1,0,19,2026-06-20,,,0,0,1,11,0,0,3,
+B,Independence Day fireworks,2026-07-04,2026-07-05,2026-07-02,Particle Advisory due to 4th of July Fireworks,164.0,"Fairplex, Pomona",2026-07-05,9,0,0,2026-07-04,,,0,0,9,6,0,0,2,

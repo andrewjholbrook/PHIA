@@ -1,0 +1,44 @@
+venue_id,name,setting,paralympic,days,verify,act,esc,obs_usg,max_fc,max_obs,window
+13,Exposition Park Stadium,outdoor,,17,0,0,0,0,64.1862083626204,66.0,Olympic
+24,LA Memorial Coliseum,outdoor,Para athletics; Paralympic Closing Ceremony (27 Aug),17,0,0,0,0,64.1862083626204,66.0,Olympic
+14,Fairgrounds Cricket Stadium,outdoor,,17,0,0,0,0,61.71700866113213,65.0,Olympic
+11,Dodger Stadium,outdoor,,17,0,0,0,0,62.87820392490817,65.0,Olympic
+41,Rose Bowl Stadium,outdoor,,17,0,0,0,0,62.93186260129588,65.0,Olympic
+40,Rose Bowl Aquatics Center,outdoor,,17,0,0,0,0,62.93186260129588,65.0,Olympic
+32,Media Village (USC),outdoor,,17,0,0,0,0,62.96295842251309,65.0,Olympic
+46,Race walk course (downtown),outdoor,,17,0,0,0,0,62.88089314370903,65.0,Olympic
+54,Whittier Narrows Clay Shooting Center,outdoor,,17,0,0,0,0,62.65856358859264,65.0,Olympic
+44,Santa Anita Park,outdoor,Para equestrian,17,0,0,0,0,63.055928763530986,64.0,Olympic
+1,2028 Stadium,covered,Paralympic Opening Ceremony (15 Aug),17,0,0,0,0,62.00004747677755,64.0,Olympic
+18,Industry Hills MTB Course,outdoor,,17,0,0,0,0,61.40691206245663,64.0,Olympic
+16,Griffith Observatory,outdoor,,17,0,0,0,0,61.85025704014485,63.0,Olympic
+25,LA Zoo,outdoor,,17,0,0,0,0,61.773750909595016,63.0,Olympic
+53,Venice Beach Boardwalk,outdoor,Para athletics marathon (start at Venice Beach; course to be announced),17,0,0,0,0,59.93306700520998,61.0,Olympic
+52,Venice Beach,outdoor,Para triathlon; marathon start,17,0,0,0,0,59.93306700520998,61.0,Olympic
+7,Carson Stadium,outdoor,,17,0,0,0,0,57.94453363858063,60.0,Olympic
+3,Athletes' Village (UCLA),outdoor,Olympic and Paralympic Village,17,0,0,0,0,57.94124431557131,60.0,Olympic
+5,Carson Courts,outdoor,wheelchair tennis,17,0,0,0,0,57.94453363858063,60.0,Olympic
+6,Carson Field,outdoor,Para archery,17,0,0,0,0,57.94453363858063,60.0,Olympic
+50,Valley Complex 3,outdoor,,17,0,0,0,0,56.52227043035416,59.0,Olympic
+48,Valley Complex 1,outdoor,,17,0,0,0,0,56.55413184445975,59.0,Olympic
+49,Valley Complex 2,outdoor,,17,0,0,0,0,56.52227043035416,59.0,Olympic
+51,Valley Complex 4,outdoor,,17,0,0,0,0,56.52227043035416,59.0,Olympic
+39,Riviera Country Club,outdoor,,17,0,0,0,0,57.83138384882158,59.0,Olympic
+2,Alamitos Beach Stadium,outdoor,blind football,17,0,0,0,0,55.52031691952747,58.0,Olympic
+4,Belmont Shore,outdoor,,17,0,0,0,0,55.51532334477327,58.0,Olympic
+26,Long Beach Aquatics Center,outdoor,Para swimming,17,0,0,0,0,55.52031691952747,58.0,Olympic
+31,Marine Stadium,outdoor,"Para canoe, Para rowing",17,0,0,0,0,55.51246709057253,58.0,Olympic
+38,Port of Los Angeles,outdoor,,17,0,0,0,0,55.14396905580622,58.0,Olympic
+28,Long Beach Climbing Theater,outdoor,Para climbing,17,0,0,0,0,55.52031691952747,58.0,Olympic
+44,Santa Anita Park,outdoor,Para equestrian,13,0,0,0,0,60.25040309042673,64.0,Paralympic
+24,LA Memorial Coliseum,outdoor,Para athletics; Paralympic Closing Ceremony (27 Aug),13,0,0,0,0,59.964621623719175,64.0,Paralympic
+1,2028 Stadium,covered,Paralympic Opening Ceremony (15 Aug),13,0,0,0,0,58.60891587911645,63.0,Paralympic
+3,Athletes' Village (UCLA),outdoor,Olympic and Paralympic Village,13,0,0,0,0,56.428475226332274,61.0,Paralympic
+53,Venice Beach Boardwalk,outdoor,Para athletics marathon (start at Venice Beach; course to be announced),13,0,0,0,0,57.50373238547194,61.0,Paralympic
+5,Carson Courts,outdoor,wheelchair tennis,13,0,0,0,0,55.69581302550016,61.0,Paralympic
+52,Venice Beach,outdoor,Para triathlon; marathon start,13,0,0,0,0,57.50373238547194,61.0,Paralympic
+6,Carson Field,outdoor,Para archery,13,0,0,0,0,55.69581302550016,61.0,Paralympic
+2,Alamitos Beach Stadium,outdoor,blind football,13,0,0,0,0,55.43475879069221,58.0,Paralympic
+26,Long Beach Aquatics Center,outdoor,Para swimming,13,0,0,0,0,55.43475879069221,58.0,Paralympic
+28,Long Beach Climbing Theater,outdoor,Para climbing,13,0,0,0,0,55.43475879069221,58.0,Paralympic
+31,Marine Stadium,outdoor,"Para canoe, Para rowing",13,0,0,0,0,55.440256754513406,58.0,Paralympic

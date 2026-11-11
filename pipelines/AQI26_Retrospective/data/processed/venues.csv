@@ -1,0 +1,55 @@
+venue_id,name,jurisdiction,sports,categories,zone,lat,lon,setting,paralympic,region,loc_id
+1,2028 Stadium,Inglewood,Swimming,Aquatics-Ceremonies,Inglewood Zone,33.95314238,-118.3384594,covered,Paralympic Opening Ceremony (15 Aug),LA,L08
+2,Alamitos Beach Stadium,Long Beach,Beach Volleyball,Volleyball,Long Beach Zone,33.76410935,-118.1801301,outdoor,blind football,LA,L25
+3,Athletes' Village (UCLA),Los Angeles,,Housing, ,34.07182655,-118.4503276,outdoor,Olympic and Paralympic Village,LA,L04
+4,Belmont Shore,Long Beach,Rowing Coastal Beach Sprints-Open Water Swimming-Sailing,Aquatics-Rowing-Sailing,Long Beach Zone,33.75555491,-118.1466521,outdoor,,LA,L27
+5,Carson Courts,Carson,Tennis,Tennis,Carson Zone,33.86244277,-118.2610973,outdoor,wheelchair tennis,LA,L20
+6,Carson Field,Carson,Hockey (Field Hockey),Hockey,Carson Zone,33.86392165,-118.2633718,outdoor,Para archery,LA,L20
+7,Carson Stadium,Carson,Archery-Rugby Sevens,Archery-Rugby,Carson Zone,33.86436709,-118.2611402,outdoor,,LA,L20
+8,Carson Velodrome,Carson,Cycling Track,Cycling,Carson Zone,33.85906348,-118.2597927,indoor,Para cycling track,LA,L20
+9,Columbus Stadium,Columbus,Football (Soccer) - Preliminary Stages,Football (Soccer),Columbus Zone,39.96840867,-83.01692372,outdoor,,outside,L43
+10,Comcast Squash Center at Universal Studios,Unincorporated LA County,Squash,Squash,Universal City Zone,34.14141344,-118.3496672,indoor,,LA,L09
+11,Dodger Stadium,Los Angeles,Baseball,Baseball,DTLA Zone,34.07322148,-118.2396121,outdoor,,LA,L22
+12,DTLA Arena,Los Angeles,Artistic Gymnastics-Trampoline Gymnastics,Gymnastics,DTLA Zone,34.04291597,-118.2670453,indoor,wheelchair basketball,LA,L21
+13,Exposition Park Stadium,Los Angeles,Flag Football-Lacrosse,Flag Football-Lacrosse,Exposition Park Zone,34.01276538,-118.2840522,outdoor,,LA,L14
+14,Fairgrounds Cricket Stadium,Pomona,Cricket,Cricket,Pomona Zone,34.08491588,-117.7653976,outdoor,,LA,L35
+15,Galen Center,Los Angeles,Badminton-Rhythmic Gymnastics,Badminton-Gymnastics,Exposition Park Zone,34.02107503,-118.2796377,indoor,"Para badminton, wheelchair rugby",LA,L15
+16,Griffith Observatory,Los Angeles,Cycling,Cycling,Griffith Park Zone,34.11920393,-118.3003758,outdoor,,LA,L12
+17,Honda Center,Anaheim,Volleyball,Volleyball,Anaheim Zone,33.80787377,-117.8763431,indoor,,LA,L34
+18,Industry Hills MTB Course,Industry,Mountain Bike,Cycling,City of Industry Zone,34.0249871,-117.9361363,outdoor,,LA,L33
+19,International Broadcast Center (IBC),Burbank,,Media, ,34.15786001,-118.344698,indoor,,LA,L10
+20,Intuit Dome,Inglewood,Basketball,Basketball,Inglewood Zone,33.94395759,-118.3421072,indoor,,LA,L11
+21,LA Convention Center Hall 1,Los Angeles,Fencing-Taekwondo,Fencing-Taekwondo,DTLA Zone,34.04100569,-118.2702512,indoor,"boccia, Para judo, Para table tennis, Para taekwondo, wheelchair fencing",LA,L16
+22,LA Convention Center Hall 2,Los Angeles,Judo-Wrestling,Judo-Wrestling,DTLA Zone,34.04010691,-118.2702536,indoor,"boccia, Para judo, Para table tennis, Para taekwondo, wheelchair fencing",LA,L16
+23,LA Convention Center Hall 3,Los Angeles,Table Tennis,Table Tennis,DTLA Zone,34.0392801,-118.2702536,indoor,"boccia, Para judo, Para table tennis, Para taekwondo, wheelchair fencing",LA,L16
+24,LA Memorial Coliseum,Los Angeles,Track & Field,Athletics-Ceremonies,Exposition Park Zone,34.01405972,-118.2878328,outdoor,Para athletics; Paralympic Closing Ceremony (27 Aug),LA,L14
+25,LA Zoo,Los Angeles,Cycling,Cycling,Griffith Park Zone,34.14843544,-118.2835034,outdoor,,LA,L17
+26,Long Beach Aquatics Center,Long Beach,Artistic Swimming-Water Polo,Aquatics,Long Beach Zone,33.76416948,-118.1851932,outdoor,Para swimming,LA,L25
+27,Long Beach Arena,Long Beach,Handball,Handball,Long Beach Zone,33.76385833,-118.1883973,indoor,sitting volleyball,LA,L25
+28,Long Beach Climbing Theater,Long Beach,Climbing,Climbing,Long Beach Zone,33.76357183,-118.1865354,outdoor,Para climbing,LA,L25
+29,Long Beach Target Shooting Hall,Long Beach,Shooting (Rifle and Pistol),Shooting,Long Beach Zone,33.76430558,-118.1907731,indoor,shooting Para sport,LA,L25
+30,Main Press Center (MPC),Inglewood,,Media, ,33.95302932,-118.3413215,indoor,,LA,L08
+31,Marine Stadium,Long Beach,Sprint Paddle-Rowing,Canoe-Rowing,Long Beach Zone,33.76621595,-118.1270189,outdoor,"Para canoe, Para rowing",LA,L28
+32,Media Village (USC),Los Angeles,,Housing, ,34.02537868,-118.2850433,outdoor,,LA,L15
+33,Nashville Stadium,Nashville,Football (Soccer) - Preliminary Stages,Football (Soccer),Nashville Zone,36.13017566,-86.76595455,outdoor,,outside,L42
+34,New York Stadium,New York (Queens),Football (Soccer) - Preliminary Stages,Football (Soccer),New York Zone,40.75825013,-73.8434279,outdoor,,outside,L44
+35,OKC Softball Park,Oklahoma City,Softball,Softball,OKC Zone,35.52467459,-97.46374662,outdoor,,outside,L40
+36,OKC Whitewater Center,Oklahoma City,Slalom Paddle,Canoe,OKC Zone,35.45895062,-97.49832371,outdoor,,outside,L39
+37,Peacock Theater,Los Angeles,Weightlifting,Weightlifting,DTLA Zone,34.04437424,-118.2669613,indoor,goalball,LA,L21
+38,Port of Los Angeles,Los Angeles,Sailing,Sailing,Port of Los Angeles Zone,33.71497811,-118.2762376,outdoor,,LA,L18
+39,Riviera Country Club,Los Angeles,Golf,Golf,Riviera Zone,34.04768674,-118.500773,outdoor,,LA,L01
+40,Rose Bowl Aquatics Center,Pasadena,Diving,Aquatics,Pasadena Zone,34.15141179,-118.1645558,outdoor,,LA,L26
+41,Rose Bowl Stadium,Pasadena,Football (Soccer) - Final Stages,Football (Soccer),Pasadena Zone,34.16133169,-118.1676162,outdoor,,LA,L26
+42,San Diego Stadium,San Diego,Football (Soccer) - Preliminary Stages,Football (Soccer),San Diego Zone,32.78420696,-117.1224463,outdoor,,outside,L38
+43,San Jose Stadium,San Jose,Football (Soccer) - Preliminary Stages,Football (Soccer),San Jose Zone,37.35114281,-121.9246383,outdoor,,outside,L36
+44,Santa Anita Park,Arcadia,Equestrian,Equestrian,Arcadia Zone,34.14028967,-118.0439724,outdoor,Para equestrian,LA,L32
+45,St. Louis Stadium,St. Louis,Football (Soccer) - Preliminary Stages,Football (Soccer),St. Louis Zone,38.63140546,-90.21029846,outdoor,,outside,L41
+46,Race walk course (downtown),TBD,Race Walk,Athletics,TBD Zone,34.05372753,-118.2429324,outdoor,,LA,L23
+47,Trestles State Beach,San Diego County,Surfing,Surfing,Trestles Beach Zone,33.38508312,-117.592147,outdoor,,outside,L37
+48,Valley Complex 1,Los Angeles,BMX Freestyle-Skateboarding,Cycling-Skateboarding,Valley Zone,34.18473101,-118.4965894,outdoor,,LA,L02
+49,Valley Complex 2,Los Angeles,Modern Pentathlon-Skateboarding,Modern Pentathlon-Skateboarding,Valley Zone,34.18526941,-118.4946097,outdoor,,LA,L03
+50,Valley Complex 3,Los Angeles,3X3 Basketball,Basketball,Valley Zone,34.18447952,-118.4914983,outdoor,,LA,L03
+51,Valley Complex 4,Los Angeles,BMX Racing,Cycling,Valley Zone,34.18518954,-118.4871424,outdoor,,LA,L03
+52,Venice Beach,Los Angeles,Triathlon,Triathlon,Venice Zone,33.98282685,-118.4716654,outdoor,Para triathlon; marathon start,LA,L05
+53,Venice Beach Boardwalk,Los Angeles,Marathon-Cycling,Athletics-Cycling,Venice Zone,33.97815465,-118.4667757,outdoor,Para athletics marathon (start at Venice Beach; course to be announced),LA,L05
+54,Whittier Narrows Clay Shooting Center,Unincorporated LA County,Shooting (Shotgun),Shooting,Whittier Narrows Zone,34.03889319,-118.0695815,outdoor,,LA,L30

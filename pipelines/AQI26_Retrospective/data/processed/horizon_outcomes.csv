@@ -1,0 +1,28 @@
+model,h,flagged,hits,false_alarms,misses,flagged_esc,hits_esc,false_esc,misses_esc,hit_days
+M1,1,10,2,8,8,32,2,30,8,"5 July (Fairplex, Pomona), 5 July (Industry Hills)"
+M1,2,10,0,10,10,56,0,56,10,
+M1,3,10,0,10,10,123,0,123,10,
+champion,1,4,2,2,8,28,2,26,8,"5 July (Fairplex, Pomona), 5 July (Industry Hills)"
+champion,2,2,0,2,10,59,0,59,10,
+champion,3,0,0,0,10,79,0,79,10,
+comb,1,10,2,8,8,37,2,35,8,"5 July (Fairplex, Pomona), 5 July (Industry Hills)"
+comb,2,10,0,10,10,61,0,61,10,
+comb,3,10,0,10,10,140,0,140,10,
+mean_all,1,5,2,3,8,19,2,17,8,"5 July (Fairplex, Pomona), 5 July (Industry Hills)"
+mean_all,2,6,0,6,10,38,0,38,10,
+mean_all,3,7,0,7,10,78,0,78,10,
+median_all,1,8,2,6,8,29,2,27,8,"5 July (Fairplex, Pomona), 5 July (Industry Hills)"
+median_all,2,7,0,7,10,53,0,53,10,
+median_all,3,7,0,7,10,123,0,123,10,
+mix_invsq,1,8,2,6,8,23,2,21,8,"5 July (Fairplex, Pomona), 5 July (Industry Hills)"
+mix_invsq,2,3,0,3,10,39,0,39,10,
+mix_invsq,3,1,0,1,10,87,0,87,10,
+mix_softmax,1,6,2,4,8,20,2,18,8,"5 July (Fairplex, Pomona), 5 July (Industry Hills)"
+mix_softmax,2,5,0,5,10,38,0,38,10,
+mix_softmax,3,3,0,3,10,89,0,89,10,
+mix_top3,1,8,2,6,8,29,2,27,8,"5 July (Fairplex, Pomona), 5 July (Industry Hills)"
+mix_top3,2,3,0,3,10,51,0,51,10,
+mix_top3,3,0,0,0,10,190,0,190,10,
+oracle,1,9,2,7,8,31,2,29,8,"5 July (Fairplex, Pomona), 5 July (Industry Hills)"
+oracle,2,4,0,4,10,32,0,32,10,
+oracle,3,0,0,0,10,20,0,20,10,

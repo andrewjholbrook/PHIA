@@ -1,0 +1,2 @@
+iso3,country,population,pop_year,gdp_pc_usd,gdp_year,source,note
+TWN,Taiwan,23400000,2024,33000,2023,"Population: Taiwan Ministry of the Interior monthly statistics (rounded); GDP per capita: IMF World Economic Outlook April 2024 estimate for 2023 (rounded)","Taiwan is absent from the World Bank tables and from the WHO member-state workbook; the covariates are used only by the gravity model. Taiwan has no measles series in this repository."

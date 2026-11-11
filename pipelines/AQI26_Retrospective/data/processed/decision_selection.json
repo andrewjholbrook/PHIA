@@ -1,0 +1,50 @@
+{
+ "decision_forecast": "mean_all",
+ "rule": "auto: lowest MALE at the decision horizon over targets before the analysis window",
+ "warmup_end": "2026-06-11",
+ "n_warmup_forecasts": 1320,
+ "warmup_ranking": [
+  {
+   "model": "mean_all",
+   "MALE": 0.2627,
+   "MAE": 11.2236,
+   "cov": 0.7857
+  },
+  {
+   "model": "median_all",
+   "MALE": 0.2736,
+   "MAE": 11.7725,
+   "cov": 0.8101
+  },
+  {
+   "model": "mix_softmax",
+   "MALE": 0.275,
+   "MAE": 11.8816,
+   "cov": 0.8084
+  },
+  {
+   "model": "M1",
+   "MALE": 0.2772,
+   "MAE": 11.775,
+   "cov": 0.7946
+  },
+  {
+   "model": "mix_invsq",
+   "MALE": 0.279,
+   "MAE": 12.0319,
+   "cov": 0.8044
+  },
+  {
+   "model": "mix_top3",
+   "MALE": 0.3049,
+   "MAE": 13.0974,
+   "cov": 0.7938
+  },
+  {
+   "model": "champion",
+   "MALE": 0.3352,
+   "MAE": 14.3608,
+   "cov": 0.6558
+  }
+ ]
+}

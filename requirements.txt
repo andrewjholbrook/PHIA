@@ -1,0 +1,21 @@
+# The environment that produced every number and figure in this repository (Python 3.13.18, Linux x86_64, two cores),
+# 10 November 2026. Install with:  pip install -r requirements.txt
+# The forecasts depend on numpy, pandas, scipy, statsmodels, scikit-learn, and lightgbm (seeds are fixed in the code; the
+# run scripts set PYTHONHASHSEED=0 and OMP_NUM_THREADS=2); the figures on matplotlib (their fonts are in pipelines/_shared/fonts).
+numpy==2.5.3
+pandas==3.0.5
+scipy==1.18.1
+statsmodels==0.15.0      # ETS, ARIMA, and Theta models
+scikit-learn==1.9.1      # ridge, random forest, gradient boosting, k-NN, extra-trees
+lightgbm==4.7.0
+joblib==1.6.0            # parallel classical fits (classical_jobs in each config.yaml)
+networkx==3.7            # effective distances on the air network (measles chain)
+matplotlib==3.11.2
+PyYAML==6.0.3
+openpyxl==3.1.5          # the WHO measles workbook
+pyreadr==0.5.9           # the HSOC wastewater .RDS file
+rasterio==1.5.2          # the daily AirNow grids (smoke chain, step 01)
+pillow==12.3.0
+PyMuPDF==2.1             # only for tools/compare_trees.py and tools/compare_figures.py (comparing figures by content)
+# Outside Python: pdflatex with the standalone class and TikZ (TeX Live 2023) and pdftoppm (Poppler), which the measles
+# chain uses to compile and rasterise its two maps (steps 12 and 13).

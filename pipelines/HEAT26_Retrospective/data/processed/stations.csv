@@ -1,0 +1,15 @@
+station,lat,lon,name,zones,n_sites,members
+BUR,34.2007,-118.3587,Burbank,Eastern San Fernando Valley,6,Comcast Squash Center at Universal Studios; Dodger Stadium; Griffith Observatory; International Broadcast Center (IBC); LA Zoo; Downtown Burbank
+CNO,33.9753,-117.6361,Chino,San Bernardino and Riverside County Valleys-The Inland Empire,0,
+EMT,34.086,-118.035,El Monte,Los Angeles County San Gabriel Valley,6,Industry Hills MTB Course; Rose Bowl Aquatics Center; Rose Bowl Stadium; Santa Anita Park; Whittier Narrows Clay Shooting Center; Whittier Narrows Recreation Area
+FUL,33.87,-117.98,Fullerton,Orange County Inland,1,Honda Center
+HHR,33.9228,-118.3352,Hawthorne,Los Angeles County Inland Coast including Downtown Los Angeles,18,2028 Stadium; Carson Courts; Carson Field; Carson Stadium; DTLA Arena; Exposition Park Stadium; Galen Center; Intuit Dome; LA Convention Center Hall 1; LA Convention Center Hall 2; LA Convention Center Hall 3; LA Memorial Coliseum; Main Press Center (MPC); Media Village (USC); Peacock Theater; Race walk course (downtown); Los Angeles Union Station; Earvin 'Magic' Johnson Park
+LAX,33.9382,-118.3865,Los Angeles International,Los Angeles County Beaches; Los Angeles County Inland Coast including Downtown Los Angeles,0,
+LGB,33.8118,-118.1472,Long Beach,Los Angeles County Inland Coast including Downtown Los Angeles; Los Angeles County Beaches,8,Alamitos Beach Stadium; Belmont Shore; Long Beach Aquatics Center; Long Beach Arena; Long Beach Climbing Theater; Long Beach Target Shooting Hall; Marine Stadium; City of Downey
+ONT,34.056,-117.6012,Ontario,San Bernardino and Riverside County Valleys-The Inland Empire,0,
+POC,34.0917,-117.7818,Brackett Field (La Verne),Los Angeles County San Gabriel Valley,2,Fairgrounds Cricket Stadium; Fairplex (Pomona)
+SMO,34.021,-118.4471,Santa Monica,Los Angeles County Beaches; Los Angeles County Inland Coast including Downtown Los Angeles,6,Athletes' Village (UCLA); Riviera Country Club; Venice Beach; Venice Beach Boardwalk; The Original Farmers Market; Venice Beach
+SNA,33.6757,-117.8682,John Wayne (Santa Ana),Orange County Coastal,0,
+TOA,33.8034,-118.3396,Torrance,Los Angeles County Inland Coast including Downtown Los Angeles; Palos Verdes Hills,3,Carson Velodrome; Port of Los Angeles; West Harbor (San Pedro)
+VNY,34.2097,-118.4892,Van Nuys,Western San Fernando Valley; Eastern San Fernando Valley,4,Valley Complex 1; Valley Complex 2; Valley Complex 3; Valley Complex 4
+WHP,34.2593,-118.4134,Whiteman (Pacoima),Eastern San Fernando Valley,1,Hansen Dam Lake

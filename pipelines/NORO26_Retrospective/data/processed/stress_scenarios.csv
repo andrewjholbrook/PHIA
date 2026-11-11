@@ -1,0 +1,13 @@
+scenario,peak_rule,loc_id,onset,last_high,onset_act,peak_obs,n_high,n_act,first_flag_verify,first_flag_act,lead_verify,lead_act,hits,misses,act_hits,act_misses,standing_after
+S1,1 x the plant's record weekly median,hyperion,2026-07-20,2026-09-28,2026-07-27,65267375.94434772,11,9,2026-07-27,2026-08-03,-1,-1,8,3,6,3,1
+S1,1 x the plant's record weekly median,indio,2026-08-03,2026-09-14,2026-08-10,61083362.6321568,7,5,2026-08-10,2026-08-17,-1,-1,4,3,2,3,2
+S1,1 x the plant's record weekly median,jwpcp,2026-07-27,2026-10-05,2026-08-03,54957429.45760518,10,7,2026-08-03,2026-08-10,-1,-1,7,3,4,3,0
+S1,1 x the plant's record weekly median,ontario,2026-08-03,2026-09-21,2026-08-03,71530241.77872252,8,7,2026-08-03,2026-08-10,0,-1,6,2,4,3,1
+S1,1 x the plant's record weekly median,pointloma,2026-07-27,2026-09-21,2026-08-03,86486594.71180457,9,8,2026-07-27,2026-08-03,0,0,7,2,6,2,2
+S1,1 x the plant's record weekly median,riverside,2026-07-27,2026-09-21,2026-08-03,129477753.45398602,9,8,2026-08-03,2026-08-03,-1,0,6,3,6,2,2
+S2,2 x the plant's record weekly median,hyperion,2026-07-20,2026-09-28,2026-07-27,130534751.88869521,11,9,2026-07-27,2026-07-27,-1,0,8,3,7,2,2
+S2,2 x the plant's record weekly median,indio,2026-08-03,2026-09-14,2026-08-10,122166725.26431338,7,6,2026-08-03,2026-08-10,0,0,5,2,4,2,2
+S2,2 x the plant's record weekly median,jwpcp,2026-07-27,2026-09-28,2026-07-27,109914858.91521017,10,9,2026-07-27,2026-08-03,0,-1,8,2,6,3,1
+S2,2 x the plant's record weekly median,ontario,2026-07-27,2026-09-21,2026-08-03,143060483.5574448,9,8,2026-07-27,2026-08-03,0,0,7,2,6,2,2
+S2,2 x the plant's record weekly median,pointloma,2026-07-20,2026-09-28,2026-07-27,172973189.42360887,11,9,2026-07-27,2026-08-03,-1,-1,8,3,6,3,2
+S2,2 x the plant's record weekly median,riverside,2026-07-27,2026-09-28,2026-07-27,258955506.9079716,10,9,2026-07-27,2026-08-03,0,-1,8,2,6,3,1

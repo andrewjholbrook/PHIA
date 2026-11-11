@@ -1,0 +1,12 @@
+{
+ "n_plants": 6,
+ "n_samples": 3429,
+ "n_weeks": 195,
+ "calendar_start": "2023-01-23",
+ "calendar_end": "2026-10-12",
+ "filled_weeks": 5,
+ "below_lod": 0,
+ "samples_per_week_median": 3.0,
+ "first_sample": "2023-01-23",
+ "last_sample": "2026-10-18"
+}

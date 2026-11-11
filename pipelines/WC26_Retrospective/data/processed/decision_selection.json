@@ -1,0 +1,60 @@
+{
+ "rule": "auto",
+ "horizon": 2,
+ "selection_window": [
+  "2025-01",
+  "2025-12"
+ ],
+ "ranking": [
+  {
+   "model": "Median of all 24",
+   "male_inc": 0.5889,
+   "wis_log": 0.4554,
+   "cov80": 0.799,
+   "n": 6458
+  },
+  {
+   "model": "Mixture: inverse-squared-error weights",
+   "male_inc": 0.6304,
+   "wis_log": 0.4746,
+   "cov80": 0.7649,
+   "n": 6458
+  },
+  {
+   "model": "Mixture: softmax weights",
+   "male_inc": 0.6345,
+   "wis_log": 0.4764,
+   "cov80": 0.7752,
+   "n": 6458
+  },
+  {
+   "model": "Mixture: mean of top 3",
+   "male_inc": 0.6355,
+   "wis_log": 0.4897,
+   "cov80": 0.8013,
+   "n": 6458
+  },
+  {
+   "model": "Mean of all 24",
+   "male_inc": 0.6513,
+   "wis_log": 0.4859,
+   "cov80": 0.7035,
+   "n": 6458
+  },
+  {
+   "model": "Champion (winner-take-all)",
+   "male_inc": 0.6621,
+   "wis_log": 0.5154,
+   "cov80": 0.802,
+   "n": 6458
+  },
+  {
+   "model": "M1 persistence",
+   "male_inc": 2.3978,
+   "wis_log": 1.545,
+   "cov80": 0.7369,
+   "n": 6458
+  }
+ ],
+ "decision_forecast": "Median of all 24"
+}
