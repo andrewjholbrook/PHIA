@@ -1,0 +1,45 @@
+row,col,n_sites,members,region,any_outdoor,any_venue,any_paralympic,lon,lat,loc_id,label
+1153,644,1,Riviera Country Club,LA,1,1,0,-118.50608272506082,34.04790060551491,L01,Riviera
+1147,644,1,Valley Complex 1,LA,1,1,0,-118.50608272506082,34.18297657287563,L02,Valley Complex 1
+1147,645,3,Valley Complex 2 | Valley Complex 3 | Valley Complex 4,LA,1,1,0,-118.48357664233576,34.18297657287563,L03,Valley Complex 2--4
+1152,646,1,Athletes' Village (UCLA),LA,1,1,1,-118.4610705596107,34.070413266741696,L04,UCLA village
+1156,646,3,Venice Beach | Venice Beach Boardwalk | Venice Beach,LA,1,1,1,-118.4610705596107,33.98036262183455,L05,Venice Beach
+1144,649,1,Hansen Dam Lake,LA,1,0,0,-118.39355231143551,34.25051455655599,L06,Hansen Dam Lake
+1152,650,1,The Original Farmers Market,LA,1,0,0,-118.37104622871045,34.070413266741696,L07,The Original Farmers Market
+1157,651,2,2028 Stadium | Main Press Center (MPC),LA,1,1,1,-118.3485401459854,33.95784996060776,L08,SoFi Stadium
+1149,651,1,Comcast Squash Center at Universal Studios,LA,0,1,0,-118.3485401459854,34.13795125042206,L09,Universal Studios
+1148,651,1,International Broadcast Center (IBC),LA,0,1,0,-118.3485401459854,34.16046391164885,L10,Burbank (IBC)
+1158,651,1,Intuit Dome,LA,0,1,0,-118.3485401459854,33.935337299380976,L11,Inglewood (Intuit Dome)
+1150,653,1,Griffith Observatory,LA,1,1,0,-118.30352798053528,34.11543858919527,L12,Griffith Park
+1147,653,1,Downtown Burbank,LA,1,0,0,-118.30352798053528,34.18297657287563,L13,Downtown Burbank
+1155,654,2,Exposition Park Stadium | LA Memorial Coliseum,LA,1,1,1,-118.2810218978102,34.00287528306134,L14,Exposition Park
+1154,654,2,Galen Center | Media Village (USC),LA,1,1,1,-118.2810218978102,34.02538794428813,L15,USC (Galen Center)
+1153,654,3,LA Convention Center Hall 1 | LA Convention Center Hall 2 | LA Convention Center Hall 3,LA,0,1,1,-118.2810218978102,34.04790060551491,L16,LA Convention Center
+1149,654,1,LA Zoo,LA,1,1,0,-118.2810218978102,34.13795125042206,L17,LA Zoo
+1168,654,1,Port of Los Angeles,LA,1,1,0,-118.2810218978102,33.71021068711311,L18,Port of LA
+1167,654,1,West Harbor (San Pedro),LA,1,0,0,-118.2810218978102,33.732723348339896,L19,West Harbor (San Pedro)
+1161,655,4,Carson Courts | Carson Field | Carson Stadium | Carson Velodrome,LA,1,1,1,-118.25851581508515,33.86779931570062,L20,Carson
+1153,655,2,DTLA Arena | Peacock Theater,LA,0,1,1,-118.25851581508515,34.04790060551491,L21,Downtown arenas
+1152,656,1,Dodger Stadium,LA,1,1,0,-118.23600973236009,34.070413266741696,L22,Dodger Stadium
+1153,656,2,Race walk course (downtown) | Los Angeles Union Station,LA,1,1,0,-118.23600973236009,34.04790060551491,L23,Downtown (Union Station)
+1159,656,1,Earvin 'Magic' Johnson Park,LA,1,0,0,-118.23600973236009,33.91282463815419,L24,Earvin 'Magic' Johnson Park
+1166,658,5,Alamitos Beach Stadium | Long Beach Aquatics Center | Long Beach Arena | Long Beach Climbing Theater | Long Beach Target Shooting Hall,LA,1,1,1,-118.19099756690997,33.75523600956669,L25,Long Beach
+1148,659,2,Rose Bowl Aquatics Center | Rose Bowl Stadium,LA,1,1,0,-118.16849148418491,34.16046391164885,L26,Rose Bowl
+1166,660,1,Belmont Shore,LA,1,1,0,-118.14598540145985,33.75523600956669,L27,Belmont Shore
+1166,661,1,Marine Stadium,LA,1,1,1,-118.12347931873478,33.75523600956669,L28,Marine Stadium
+1158,661,1,City of Downey,LA,1,0,0,-118.12347931873478,33.935337299380976,L29,City of Downey
+1153,663,1,Whittier Narrows Clay Shooting Center,LA,1,1,0,-118.07846715328466,34.04790060551491,L30,Whittier Narrows
+1154,664,1,Whittier Narrows Recreation Area,LA,1,0,0,-118.0559610705596,34.02538794428813,L31,Whittier Narrows Recreation Area
+1149,665,1,Santa Anita Park,LA,1,1,1,-118.03345498783455,34.13795125042206,L32,Santa Anita
+1154,669,1,Industry Hills MTB Course,LA,1,1,0,-117.9434306569343,34.02538794428813,L33,Industry Hills
+1164,672,1,Honda Center,LA,0,1,0,-117.87591240875912,33.800261332020256,L34,"Honda Center, Anaheim"
+1151,677,2,Fairgrounds Cricket Stadium | Fairplex (Pomona),LA,1,1,0,-117.76338199513381,34.09292592796848,L35,"Fairplex, Pomona"
+1006,492,1,San Jose Stadium,outside,1,1,0,-121.92700729927006,37.35726180585256,L36,San Jose
+1182,685,1,Trestles State Beach,outside,1,1,0,-117.58333333333333,33.395033429938096,L37,Trestles
+1209,705,1,San Diego Stadium,outside,1,1,0,-117.13321167883211,32.787191576814855,L38,San Diego
+1090,1577,1,OKC Whitewater Center,outside,1,1,0,-97.50790754257906,35.46619826280248,L39,Oklahoma City (whitewater)
+1087,1579,1,OKC Softball Park,outside,1,1,0,-97.46289537712894,35.53373624648283,L40,Oklahoma City
+949,1901,1,St. Louis Stadium,outside,1,1,0,-90.21593673965936,38.64048349577941,L41,St. Louis
+1061,2054,1,Nashville Stadium,outside,1,1,0,-86.77250608272504,36.119065438379295,L42,Nashville
+890,2221,1,Columbus Stadium,outside,1,1,0,-83.01399026763988,39.96873050815982,L43,Columbus
+855,2628,1,New York Stadium,outside,1,1,0,-73.85401459854015,40.75667365109736,L44,New York

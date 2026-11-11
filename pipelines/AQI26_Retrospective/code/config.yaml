@@ -1,0 +1,107 @@
+# AQI26_Retrospective v2 (raster edition) -- every assumption in one place, with its source.
+period:
+  start: "2026-05-01"        # the data period: the engine runs from here so that the first forecasts of the
+  end:   "2026-08-31"        # analysis window have six weeks of history and resolved errors to calibrate on
+  # the analysis window: the union of the World Cup dates and the LA28 Olympic and Paralympic dates on the
+  # 2026 calendar (two spans; the gap 31 July-14 August is outside the analysis)
+  analysis_windows: [["2026-06-11", "2026-07-30"], ["2026-08-15", "2026-08-27"]]
+  analysis: ["2026-06-11", "2026-08-27"]           # the outer span (first to last analysis day)
+  world_cup: ["2026-06-11", "2026-07-19"]          # FIFA World Cup 2026, first match to final
+  games_window_2028: ["2028-07-14", "2028-07-30"]  # LA28 Olympic Games dates
+  games_window_2026: ["2026-07-14", "2026-07-30"]  # the same dates on the 2026 calendar (projection)
+  paralympic_window_2028: ["2028-08-15", "2028-08-27"]  # LA28 Paralympic Games dates (LA28 venue plan, June 2025)
+  paralympic_window_2026: ["2026-08-15", "2026-08-27"]  # the same dates on the 2026 calendar (projection)
+  la28_travel_window_2026: ["2026-07-07", "2026-08-06"]
+
+raster:
+  dir: "data/raw/rasters"
+  pattern: "US-{yymmdd}-max_pm25.tif"
+  # AirNow daily PM2.5 grids (GRIB2 'US-YYMMDD-max_pm25', converted to GeoTIFF by C. Sinai):
+  # 24-h average PM2.5 AQI on a ~0.0225 degree grid of the contiguous US, interpolated by AirNow
+  # from monitors (IDW, power 5, 10 nearest neighbours; AirNow Mapping Fact Sheet).
+  value: "daily mean PM2.5 AQI"
+
+venues:
+  wide_csv: "data/raw/cyrus/LA28_Olympics_venues_daily_mean_PM25_AQI_May_thru_Aug_2026_wide.csv"
+  long_csv: "data/raw/cyrus/LA28_Olympics_venues_daily_mean_PM25_AQI_May_thru_Aug_2026_long.csv"
+  setting_csv: "data/external/la28_venue_setting.csv"
+  # LA region = Los Angeles County and northern Orange County venues (Honda Center included),
+  # the nine venues elsewhere (Columbus, Nashville, New York, Oklahoma City x2, San Diego, San Jose,
+  # St. Louis, Trestles) are forecast too but reported separately.
+  la_box: {lon_min: -119.0, lon_max: -117.4, lat_min: 33.6, lat_max: 34.4}
+
+sites:
+  fan_zones_csv: "data/external/fan_zone_sites.csv"
+  events_csv: "data/external/events_summer_2026.csv"
+  advisories_csv: "data/external/advisories_2026.csv"
+
+map:
+  extent: {lon_min: -118.76, lon_max: -117.56, lat_min: 33.62, lat_max: 34.33}
+  counties_geojson: "data/external/dl/counties.json"   # Census cartographic county boundaries via the Plotly mirror
+  fire: {name: "Boyle Heights structure fire, 17 June", lat: 34.035, lon: -118.215}
+
+forecast:
+  horizons: [1, 2, 3]
+  horizon_used: 2            # the decision lead time: two days
+  # The issued forecast the decision layer reads. "auto" selects, among the issued combinations and persistence
+  # (champion, mix_invsq, mix_softmax, mix_top3, median_all, mean_all, M1), the one with the lowest mean absolute log error
+  # at the decision horizon over the targets BEFORE the analysis window (the warm-up, 11 May-10 June): an
+  # out-of-sample choice, made once. A name fixes the choice instead.
+  decision_forecast: auto
+  decision_candidates: [champion, mix_invsq, mix_softmax, mix_top3, median_all, mean_all, M1]
+  decision_names:
+    champion: "champion of the twenty-four models"
+    mix_invsq: "error-weighted mixture of the twenty-four models"
+    mix_softmax: "softmax-weighted mixture of the twenty-four models"
+    mix_top3: "mean of the three best models"
+    median_all: "median of the twenty-four models"
+    mean_all: "mean of the twenty-four models"
+    M1: "persistence"
+  min_history: 10            # first issue day is the 10th day of a series
+  short_window: 3
+  long_window: 7
+  damping_phi: 0.85
+  slope_clip: 0.7            # per day on the log scale
+  level_cap_factor: 3.0      # no forecast above 3 x the largest value seen so far
+  k_trail: 20                # trailing resolved forecasts for the champion score
+  ml_min_rows: 50            # pooled resolved rows before the ML learners are used
+  ml_refit_days: 7
+  conformal_alpha: 0.2       # 80 % intervals
+  conformal_min: 3
+  aci_gamma: 0.15
+  softmax_tau_mult: 1.0      # tau = mean trailing score x this
+  # version 3 of the scheme (October 2026): twenty-four models in four families (code/level_engine.py)
+  season_period: 7              # the seasonal period of the daily series (seasonal naive and seasonal mean; Theta's deseasonalisation)
+  classical_min_points: 12      # observations before the ETS / ARIMA / Theta models are fitted (M10 is issued before that)
+  arima_reselect_every: 7       # issues between re-selections of the ARIMA order by AICc (the order is refitted at every issue)
+  classical_jobs: 2             # worker processes for the classical fits (independent across series)
+
+aqi:
+  # 2024 PM2.5 AQI breakpoints (US EPA, Technical Assistance Document, May 2024), 24-h mean, ug/m3
+  breakpoints:
+    - [0,   50,  0.0,   9.0]
+    - [51,  100, 9.1,   35.4]
+    - [101, 150, 35.5,  55.4]
+    - [151, 200, 55.5,  125.4]
+    - [201, 300, 125.5, 225.4]
+    - [301, 500, 225.5, 325.4]
+  categories: ["Good", "Moderate", "Unhealthy for Sensitive Groups", "Unhealthy", "Very Unhealthy", "Hazardous"]
+
+decision_bands:
+  verify: 101     # AQI; Unhealthy for Sensitive Groups (35.5 ug/m3)
+  act: 151        # AQI; Unhealthy (55.5 ug/m3)
+  upper_bound_may_raise: true   # the upper 80 % bound may raise the band one step
+
+palette:
+  uclaBlue: "#2774AE"
+  uclaDarkestBlue: "#003B5C"
+  uclaGold: "#FFD100"
+  uclaDarkerGold: "#FFB81C"
+  uclaDarkestGold: "#FFA000"
+  grey: "#8A8A8A"
+  aqi_good: "#CFE8C9"
+  aqi_moderate: "#FFF0A8"
+  aqi_usg: "#FFB869"
+  aqi_unhealthy: "#F07C7C"
+  aqi_very_unhealthy: "#C39BD3"
+  aqi_hazardous: "#9E5B6A"

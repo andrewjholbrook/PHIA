@@ -1,0 +1,18 @@
+{
+ "grid_resolution_deg": [
+  0.022506082725060828,
+  0.022512661226786718
+ ],
+ "crs": "GEOGCS[\"Coordinate System imported from GRIB file\",DATUM[\"unnamed\",SPHEROID[\"Sphere\",6367470,0]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AXIS[\"Latitude\",NORTH],AXIS[\"Longitude\",EAST]]",
+ "n_days": 123,
+ "n_venues": 54,
+ "n_sites": 64,
+ "n_locations": 44,
+ "n_locations_LA": 35,
+ "la_window_shape": [
+  32,
+  53
+ ],
+ "first_day": "2026-05-01",
+ "last_day": "2026-08-31"
+}
