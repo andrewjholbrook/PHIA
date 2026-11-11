@@ -1,0 +1,307 @@
+# ---------------------------------------------------------------------------
+# WC26_Retrospective configuration
+# Every tunable assumption in the pipeline lives here so that a re-run with
+# different choices is a one-line edit and the choice is visible in one place.
+# ---------------------------------------------------------------------------
+
+paths:
+  raw: data/raw
+  interim: data/interim
+  processed: data/processed
+  external: data/external
+  figures: figures
+
+# Destination set: the seven Southern California commercial airports.
+destination_airports: [LAX, BUR, LGB, SNA, ONT, SAN, PSP]
+
+# BTS T-100 Segment (All Carriers), downloaded 2026-09-30 with the YEAR field
+# ticked; the file holds 2026, months 1-6 (the latest half-year BTS had
+# released).  The loader keeps the rows of this year and stops if the file has
+# no YEAR column.
+t100:
+  file: data/raw/bts_t100_segment_all_carrier.zip
+  year: 2026
+  months_available: [1, 2, 3, 4, 5, 6]
+  # Month used to represent World Cup travel to Southern California
+  # (tournament June 11 - July 19; the file ends in June).
+  world_cup_month: 6
+  # Months used for the baseline (routine) network in effective-distance
+  # calculations and for airport-level shares.
+  baseline_months: [1, 2, 3, 4, 5, 6]
+
+# Event windows (days) over which expected infectious arrivals are counted.
+windows:
+  wc26:
+    label: "World Cup 2026"
+    start: 2026-06-11       # tournament dates; SoFi Stadium matches 06-12 .. 07-10
+    end: 2026-07-19
+  la28:
+    label: "LA28 Olympic Games"
+    start: 2028-07-07       # Games 07-14 .. 07-30, plus one week either side for arrivals
+    end: 2028-08-06
+
+# WHO measles monthly surveillance workbook (provisional, as of 2026-09).
+who:
+  file: data/raw/who_measles_monthly_epi_curve.xlsx
+  sheet: WEB
+  case_column: "Measles total"
+  first_year: 2023          # series start for forecasting (cumulative from here)
+  # A month is usable only if at least this fraction of the countries that
+  # reported in the preceding twelve months (median) have reported it.
+  completeness_fraction: 0.6
+
+# Forecasting scheme (identical to the project engine, in monthly time units).
+forecast:
+  horizons: [1, 2, 3]       # months ahead
+  short_window: 3           # months (was 7 days in the daily engine)
+  long_window: 6            # months (was 14 days)
+  min_points: 6             # months of history before the first forecast
+  k_trail: 20               # resolved forecasts used for the trailing score (as in the daily engine; k=6 is slightly worse, see appendix)
+  min_resolved: 1
+  default_model: "M4 linear long"
+  min_train_ml: 30          # pooled rows before the ML learners switch on
+  exp_slope_clip: 1.1       # |slope| cap (per month, log scale) for the exponential models
+  default_q: 0.7            # default log-error half-width (x sqrt(h)) before any track record
+  alpha: 0.2                # 80% conformal intervals
+  aci_gamma: 0.15
+  horizon_used: 2           # months: the increment over the two months after the issue
+  # version 3 of the scheme (October 2026): twenty-four models in four families (see forecast_engine.py)
+  classical_min_points: 8   # monthly rates before the ETS / ARIMA / Theta models are fitted (M10 is issued before that)
+  arima_reselect_every: 6   # issues between re-selections of the ARIMA order by AICc (the order is refitted at every issue)
+  classical_jobs: 2         # worker processes for the classical fits (independent across countries)
+  # the decision forecast: the combination the importation index reads, selected out of sample among the candidates by
+  # the lowest mean absolute log error of the increment at horizon_used over the targets of the selection window, which
+  # ends before the analysis year (2026); 'champion' or any candidate name fixes it instead
+  decision_forecast: auto
+  decision_candidates: ["Champion (winner-take-all)", "Mixture: inverse-squared-error weights", "Mixture: softmax weights",
+                        "Mixture: mean of top 3", "Median of all 24", "Mean of all 24", "M1 persistence"]
+  selection_window: ["2025-01", "2025-12"]   # target months
+  wc26_issue: "2026-05"     # forecast issued with data through May 2026 (target Jun-Jul)
+  latest_issue: "2026-07"   # last usable month of the workbook (Aug is 30% complete)
+  # The LA28 scenario applies the 2026 measles landscape to the 2028 flows, because no
+  # model forecasts two years ahead: the window view uses the same forecast as the
+  # World Cup (wc26_issue) and the time-series view the 2026 forecast of the same
+  # calendar month (June 2028 <- forecast issued May 2026, and so on).  A variant with
+  # the latest forecast (latest_issue) is kept for the appendix as 'la28_latest'.
+
+# Time series for the main figure (script 08 / 09)
+timeseries:
+  months_2026: ["2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08"]
+  plot_months: ["2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08"]
+                                     # the main figure shows January-August
+  main_panel: domestic               # 'domestic': the US-origin part of the index (main figure);
+                                     # 'all': every origin.  The other variant is written to
+                                     # figures/trends_decision_<variant>.pdf for the appendix.
+  plot_months_alternative: ["2026-05", "2026-06", "2026-07", "2026-08"]
+                                     # a copy of the main panel over these months (figures/trends_decision_from_may)
+  wc26_snapshot_through: "2026-06"   # hand-curated state shares (Mexico; US under state_shares): mid-June snapshot up to here, late-summer after
+  la28_start: 2028-01-01
+  la28_end: 2028-08-31
+  map_labels: 8                      # origin codes printed on the map (largest expectations)
+  # Decision underlays (expected infectious arrivals in the next 30 days). Illustrative
+  # thresholds in the spirit of the HSOC replay's decision rows; to be set with LAC DPH.
+  # One set for the US-origin index of the main figure, one for the all-origins index.
+  decision_bands:
+    - {name: ROUTINE, upper: 1.0,  action: "standard surveillance"}
+    - {name: VERIFY,  upper: 2.5,  action: "clinician advisory on febrile rash; check LA sewershed results"}
+    - {name: ACT,     upper: null, action: "exposure-notice readiness at LAX / BUR; more frequent wastewater sampling; MMR outreach at venues"}
+  decision_bands_all_origins:
+    - {name: ROUTINE, upper: 2.0,  action: "standard surveillance"}
+    - {name: VERIFY,  upper: 6.0,  action: "clinician advisory on febrile rash; check LA sewershed results"}
+    - {name: ACT,     upper: null, action: "exposure-notice readiness at LAX / BUR; more frequent wastewater sampling; MMR outreach at venues"}
+
+# Air-mobility network (script 06 / network_lib.py)
+network:
+  # Months of T-100 data that define the World Cup network and flows.
+  wc26_months: [6]
+  # Share of a gateway's passengers into SoCal treated as connecting passengers
+  # and re-attributed to the airports upstream of the gateway.  Order-of-magnitude
+  # values in line with published hub connecting shares; assumptions, not data.
+  connection_share_default: 0.30
+  connection_share_by_airport:
+    DOH: 0.85
+    DXB: 0.80
+    AUH: 0.75
+    IST: 0.70
+    PTY: 0.65
+    ATL: 0.60
+    DFW: 0.55
+    CLT: 0.55
+    FRA: 0.50
+    IAH: 0.45
+    ORD: 0.45
+    MSP: 0.45
+    DTW: 0.45
+    AMS: 0.40
+    DEN: 0.40
+    SLC: 0.40
+    CDG: 0.35
+    MIA: 0.35
+    PHL: 0.35
+    LHR: 0.30
+    EWR: 0.30
+    YYZ: 0.30
+    MEX: 0.30
+    TPE: 0.30
+    NRT: 0.30
+    HKG: 0.30
+    SIN: 0.30
+    PHX: 0.30
+    ICN: 0.25
+    JFK: 0.25
+    SEA: 0.25
+    SFO: 0.20
+    YVR: 0.20
+    PVG: 0.20
+    PEK: 0.20
+    HND: 0.15
+    BOS: 0.15
+    LAS: 0.10
+    CUN: 0.05
+    HNL: 0.10
+  # Passengers into SoCal below this level (per window) are not plotted.
+  plot_min_passengers: 2000
+
+# Territories without a WHO member-state series take the incidence of the
+# state that reports for them (flagged in importation_landscape.csv).
+territory_parent:
+  HKG: CHN
+  MAC: CHN
+  PRI: USA
+  GUM: USA
+  VIR: USA
+  ASM: USA
+  MNP: USA
+  BMU: GBR
+  CYM: GBR
+  TCA: GBR
+  VGB: GBR
+  AIA: GBR
+  ABW: NLD
+  CUW: NLD
+  SXM: NLD
+  PYF: FRA
+  NCL: FRA
+  GLP: FRA
+  MTQ: FRA
+  GUF: FRA
+  REU: FRA
+  GRL: DNK
+  FRO: DNK
+
+# Epidemiological constants
+measles:
+  infectious_days: 8.0      # ~4 days before to ~4 days after rash onset
+  # Under-ascertainment multiplier applied to reported cases (1 = none).
+  ascertainment_multiplier: 1.0
+  # How the US national forecast is spread over states before an airport takes
+  # its state's incidence:
+  #   wastewater    by current wastewater detections (HSOC compilation of CDC and
+  #                 Verily measles wastewater data; script 03b), re-computed at every
+  #                 issue month from the samples available at the time
+  #   state_shares  the hand-curated case-count snapshots in
+  #                 data/external/subnational_measles_shares.csv (the previous method;
+  #                 kept as a sensitivity)
+  # Mexico always uses the hand-curated Jalisco / Mexico City shares: there is no
+  # comparable wastewater programme.
+  domestic_allocation: wastewater
+
+# Measles wastewater surveillance (script 03b_wastewater_signal.py)
+wastewater:
+  file: data/raw/hsoc_measles_wastewater_2026.RDS
+  county_lookup: data/raw/jhu_uid_fips_lookup.csv
+  # A sample is a detection if copies_per_unit >= the reported limit of detection
+  # (CDC rows); Verily rows carry no LOD and report 0 for 'not detected', so any
+  # positive concentration is a detection.
+  trailing_days: 60         # samples collected in the 60 days up to the issue date
+  prior_samples: 25         # shrinkage of a state's detection rate towards the national rate
+                            # (equivalent to 25 samples at the national rate)
+  local_county_fips: "06037"   # Los Angeles County: the sewershed signal shown under the index
+  socal_county_fips: ["06037", "06059", "06073", "06065", "06071", "06111"]
+  first_issue: "2026-01"    # first issue month with wastewater data (earlier issues use the
+                            # national rate everywhere)
+
+# LA28 scenario
+la28:
+  total_visitors: 2000000       # LAEDC study commissioned by LA28: ~2 million visitors during the Games
+  baseline_growth_per_year: 0.02   # routine traffic growth applied to the June 2026 network for two years
+  international_share: 0.40     # Paris 2024 overnight tourists were 53% foreign; Rio 2016 ~34%; midpoint 0.40
+  air_share_international_default: 1.0
+  air_share_by_country:         # land / sea arrivals do not appear in T-100
+    MEX: 0.60
+    CAN: 0.90
+  air_share_domestic: 0.55      # remainder drives or rides
+  # Distance elasticity of the gravity model used for the LA28 allocation.  The
+  # routine-tourism fit to the LA markets below gives about -2 and a calibration
+  # to the Paris 2024 origin mix about -0.2 (see script 07 and the appendix);
+  # -1 is the central value of the tourism-demand literature and sits between them.
+  distance_elasticity: -1.0
+  # Historic Los Angeles international markets (Discover Los Angeles,
+  # "Facts about LA", 2022 forecast; visitors per year) used to fit the
+  # gravity model  log(visitors) = a + b log(pop) + c log(GDP per capita) + d log(distance).
+  historic_markets:
+    MEX: 1600000
+    CAN: 600000
+    GBR: 260000
+    FRA: 230000
+    AUS: 175000
+    DEU: 160000
+    KOR: 160000
+    CHN: 140000
+    JPN: 103000
+    # "Scandinavia" 95,000 split by population: SWE 47000, DNK 27000, NOR 21000
+    SWE: 47000
+    DNK: 27000
+    NOR: 21000
+  # Paris 2024 international Games visitors by country (Paris je t'aime
+  # preliminary report): used only as an external check of the fitted shares.
+  paris2024_check:
+    USA: 230000
+    DEU: 130000
+    GBR: 115000
+    BRA: 107000
+    CHN: 82000
+    JPN: 47000
+  # Paralympic travel window: a scenario for the importation index, pending LA28's own Paralympic visitor projection.
+  # LA28 Paralympic Games 15-27 August 2028 (LA28 venue plan, June 2025); travel window one week either side, as for
+  # the Olympic window above. LA28's two million visitors do not separate the two Games, so the Paralympic uplift is the
+  # Olympic uplift scaled by the Paris 2024 ratio of Paralympic to Olympic tickets sold (Paris je t'aime, bilan JOP 2024)
+  # and spread over the Paralympic window; the 'split' reading divides the two million between the Games by the same tickets.
+  paralympic:
+    window_start: 2028-08-08
+    window_end: 2028-09-03
+    paris2024_tickets_olympic: 9500000
+    paris2024_tickets_paralympic: 2500000
+
+# Equal Earth world map (script 12; appendix)
+map:
+  central_longitude: -118.4   # LAX; the cut meridian is then 61.6 E
+  scale_cm: 1.70              # 1 projection unit -> cm (map width = 2 x 2.72 x scale = 9.2 cm, the right column of the page)
+  width_floor_pt: 0.12        # ribbon half-width per side = (floor + scale x sqrt(E)) / 2
+  width_scale_pt: 1.5
+
+# United States map (script 13; right panel of the main figure): Albers equal-area conic
+# for the lower 48 with Alaska and Hawaii insets, one ribbon per US origin airport to
+# Los Angeles, states shaded by the wastewater detection rate at the World Cup issue month.
+map_usa:
+  width_cm: 8.8               # width of the lower-48 frame
+  lower48: {parallels: [29.5, 45.5], origin_lat: 23.0, central_longitude: -96.0}
+  alaska:  {parallels: [55.0, 65.0], origin_lat: 50.0, central_longitude: -154.0, scale: 0.35, anchor: [0.02, 0.02]}
+  hawaii:  {parallels: [8.0, 18.0], origin_lat: 13.0, central_longitude: -157.0, scale: 2.0, anchor: [0.30, 0.02]}
+  width_floor_pt: 0.15        # ribbon width per side = floor + scale x sqrt(E); E is smaller for US origins
+  width_scale_pt: 4.0
+  labels: 10                  # origin codes printed (largest expectations)
+  shade_issue: "2026-05"      # wastewater issue month used to shade the states (the World Cup issue)
+
+# Figure styling: UCLA palette used throughout the PHIA project.
+palette:
+  blue: "#2774AE"
+  darker_blue: "#005587"
+  darkest_blue: "#003B5C"
+  lighter_blue: "#8BB8E8"
+  gold: "#FFD100"
+  darker_gold: "#FFB81C"
+  deep_gold: "#B38600"
+  darkest_gold: "#8F6E1C"
+  grey: "#55606B"
+  light: "#F2F4F7"

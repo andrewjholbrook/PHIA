@@ -1,0 +1,17 @@
+variant,parameter,value,exp_total,exp_international,exp_domestic,top10,top10_overlap_with_config
+wc26,config,as configured,5.195364929964633,4.127177440519672,1.0681874894449603,GUA GDL SLC PVR SFO MEX PHX LHR YVR PVU,10.0
+la28,config,as configured,5.53941406420741,4.533840157734736,1.0055739064726734,GUA GDL SLC PVR DAC SFO LHR YVR MEX PHX,10.0
+wc26,connection_share_factor,0.5,5.408728826473856,4.265660660363738,1.143068166110117,GUA GDL SLC PVR SFO PHX PVU LHR MEX SJD,9.0
+wc26,connection_share_factor,1.5,4.9794617144949695,3.9861549017151656,0.9933068127798039,GUA GDL SLC PVR SFO MEX CUN LHR PHX YVR,9.0
+la28,distance_elasticity,LA routine fit (about -2),6.273073444267862,5.26749953779519,1.0055739064726734,GUA GDL SLC PVR SFO YVR MEX LHR SJD CUN,8.0
+la28,distance_elasticity,Paris-calibrated (about -0.2),5.200837217740595,4.195263311267922,1.0055739064726734,GUA GDL SLC PVR DAC SFO LHR PHX MEX YVR,10.0
+la28,measles_landscape,latest forecast (July 2026),2.0222965869222405,1.2115525591429253,0.8107440277793151,GUA SLC GDL SFO PVR LIM PHX BOS PVU SMF,6.0
+wc26,domestic_allocation,hand-curated state case shares,5.08027475367877,4.125664708451529,0.9546100452272425,GUA GDL SLC PVR MEX LHR YVR SJD CUN PVU,8.0
+la28,domestic_allocation,hand-curated state case shares,5.430293391016786,4.531639398321176,0.89865399269561,GUA GDL SLC PVR DAC LHR YVR MEX SJD CUN,8.0
+forecast,k_trail,"6 vs 20, horizon 1",,,,champion MALE 0.519 vs 0.502,
+forecast,k_trail,"6 vs 20, horizon 2",,,,champion MALE 0.698 vs 0.662,
+forecast,k_trail,"6 vs 20, horizon 3",,,,champion MALE 0.830 vs 0.792,
+forecast,k_trail,"6 vs 20, horizon 1",,,,decision forecast MALE 0.474 vs 0.474,
+forecast,k_trail,"6 vs 20, horizon 2",,,,decision forecast MALE 0.589 vs 0.589,
+forecast,k_trail,"6 vs 20, horizon 3",,,,decision forecast MALE 0.691 vs 0.691,
+wc26,k_trail,6,5.195364929964633,4.127177440519674,1.0681874894449603,GUA GDL SLC PVR SFO MEX PHX LHR YVR PVU,10.0

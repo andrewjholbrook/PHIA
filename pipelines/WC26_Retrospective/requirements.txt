@@ -1,0 +1,2 @@
+# The pinned environment is one file for the whole repository: ../../requirements.txt
+-r ../../requirements.txt
