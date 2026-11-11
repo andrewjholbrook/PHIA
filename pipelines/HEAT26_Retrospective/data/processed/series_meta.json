@@ -1,0 +1,16 @@
+{
+ "n_stations": 14,
+ "n_sites": 55,
+ "days": 123,
+ "hourly_rows": 35687,
+ "qc_invalid_days": 19,
+ "filled_days": 19,
+ "invalid_by_station": {
+  "EMT": 13,
+  "LGB": 3,
+  "POC": 2,
+  "WHP": 1
+ },
+ "max_dist_km": 17.9,
+ "median_dist_km": 6.6
+}

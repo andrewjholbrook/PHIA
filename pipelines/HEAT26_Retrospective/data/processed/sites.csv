@@ -1,0 +1,56 @@
+site_id,site_name,lat,lon,kind,region,setting,paralympic,row,col,aqi_loc_id,station,dist_km
+V1,2028 Stadium,33.95314238,-118.3384594,LA28 venue,LA,covered,Paralympic Opening Ceremony (15 Aug),1157,651,L08,HHR,3.4
+V2,Alamitos Beach Stadium,33.76410935,-118.1801301,LA28 venue,LA,outdoor,blind football,1166,658,L25,LGB,6.1
+V3,Athletes' Village (UCLA),34.07182655,-118.4503276,LA28 venue,LA,outdoor,Olympic and Paralympic Village,1152,646,L04,SMO,5.7
+V4,Belmont Shore,33.75555491,-118.1466521,LA28 venue,LA,outdoor,,1166,660,L27,LGB,6.3
+V5,Carson Courts,33.86244277,-118.2610973,LA28 venue,LA,outdoor,wheelchair tennis,1161,655,L20,HHR,9.6
+V6,Carson Field,33.86392165,-118.2633718,LA28 venue,LA,outdoor,Para archery,1161,655,L20,HHR,9.3
+V7,Carson Stadium,33.86436709,-118.2611402,LA28 venue,LA,outdoor,,1161,655,L20,HHR,9.4
+V8,Carson Velodrome,33.85906348,-118.2597927,LA28 venue,LA,indoor,Para cycling track,1161,655,L20,TOA,9.6
+V10,Comcast Squash Center at Universal Studios,34.14141344,-118.3496672,LA28 venue,LA,indoor,,1149,651,L09,BUR,6.6
+V11,Dodger Stadium,34.07322148,-118.2396121,LA28 venue,LA,outdoor,,1152,656,L22,BUR,17.9
+V12,DTLA Arena,34.04291597,-118.2670453,LA28 venue,LA,indoor,wheelchair basketball,1153,655,L21,HHR,14.8
+V13,Exposition Park Stadium,34.01276538,-118.2840522,LA28 venue,LA,outdoor,,1155,654,L14,HHR,11.1
+V14,Fairgrounds Cricket Stadium,34.08491588,-117.7653976,LA28 venue,LA,outdoor,,1151,677,L35,POC,1.7
+V15,Galen Center,34.02107503,-118.2796377,LA28 venue,LA,indoor,"Para badminton, wheelchair rugby",1154,654,L15,HHR,12.1
+V16,Griffith Observatory,34.11920393,-118.3003758,LA28 venue,LA,outdoor,,1150,653,L12,BUR,10.5
+V17,Honda Center,33.80787377,-117.8763431,LA28 venue,LA,indoor,,1164,672,L34,FUL,11.8
+V18,Industry Hills MTB Course,34.0249871,-117.9361363,LA28 venue,LA,outdoor,,1154,669,L33,EMT,11.4
+V19,International Broadcast Center (IBC),34.15786001,-118.344698,LA28 venue,LA,indoor,,1148,651,L10,BUR,4.9
+V20,Intuit Dome,33.94395759,-118.3421072,LA28 venue,LA,indoor,,1158,651,L11,HHR,2.4
+V21,LA Convention Center Hall 1,34.04100569,-118.2702512,LA28 venue,LA,indoor,"boccia, Para judo, Para table tennis, Para taekwondo, wheelchair fencing",1153,654,L16,HHR,14.4
+V22,LA Convention Center Hall 2,34.04010691,-118.2702536,LA28 venue,LA,indoor,"boccia, Para judo, Para table tennis, Para taekwondo, wheelchair fencing",1153,654,L16,HHR,14.4
+V23,LA Convention Center Hall 3,34.0392801,-118.2702536,LA28 venue,LA,indoor,"boccia, Para judo, Para table tennis, Para taekwondo, wheelchair fencing",1153,654,L16,HHR,14.3
+V24,LA Memorial Coliseum,34.01405972,-118.2878328,LA28 venue,LA,outdoor,Para athletics; Paralympic Closing Ceremony (27 Aug),1155,654,L14,HHR,11.0
+V25,LA Zoo,34.14843544,-118.2835034,LA28 venue,LA,outdoor,,1149,654,L17,BUR,9.0
+V26,Long Beach Aquatics Center,33.76416948,-118.1851932,LA28 venue,LA,outdoor,Para swimming,1166,658,L25,LGB,6.4
+V27,Long Beach Arena,33.76385833,-118.1883973,LA28 venue,LA,indoor,sitting volleyball,1166,658,L25,LGB,6.6
+V28,Long Beach Climbing Theater,33.76357183,-118.1865354,LA28 venue,LA,outdoor,Para climbing,1166,658,L25,LGB,6.5
+V29,Long Beach Target Shooting Hall,33.76430558,-118.1907731,LA28 venue,LA,indoor,shooting Para sport,1166,658,L25,LGB,6.6
+V30,Main Press Center (MPC),33.95302932,-118.3413215,LA28 venue,LA,indoor,,1157,651,L08,HHR,3.4
+V31,Marine Stadium,33.76621595,-118.1270189,LA28 venue,LA,outdoor,"Para canoe, Para rowing",1166,661,L28,LGB,5.4
+V32,Media Village (USC),34.02537868,-118.2850433,LA28 venue,LA,outdoor,,1154,654,L15,HHR,12.3
+V37,Peacock Theater,34.04437424,-118.2669613,LA28 venue,LA,indoor,goalball,1153,655,L21,HHR,14.9
+V38,Port of Los Angeles,33.71497811,-118.2762376,LA28 venue,LA,outdoor,,1168,654,L18,TOA,11.4
+V39,Riviera Country Club,34.04768674,-118.500773,LA28 venue,LA,outdoor,,1153,644,L01,SMO,5.8
+V40,Rose Bowl Aquatics Center,34.15141179,-118.1645558,LA28 venue,LA,outdoor,,1148,659,L26,EMT,14.0
+V41,Rose Bowl Stadium,34.16133169,-118.1676162,LA28 venue,LA,outdoor,,1148,659,L26,EMT,14.8
+V44,Santa Anita Park,34.14028967,-118.0439724,LA28 venue,LA,outdoor,Para equestrian,1149,665,L32,EMT,6.1
+V46,Race walk course (downtown),34.05372753,-118.2429324,LA28 venue,LA,outdoor,,1153,656,L23,HHR,16.9
+V48,Valley Complex 1,34.18473101,-118.4965894,LA28 venue,LA,outdoor,,1147,644,L02,VNY,2.9
+V49,Valley Complex 2,34.18526941,-118.4946097,LA28 venue,LA,outdoor,,1147,645,L03,VNY,2.8
+V50,Valley Complex 3,34.18447952,-118.4914983,LA28 venue,LA,outdoor,,1147,645,L03,VNY,2.8
+V51,Valley Complex 4,34.18518954,-118.4871424,LA28 venue,LA,outdoor,,1147,645,L03,VNY,2.7
+V52,Venice Beach,33.98282685,-118.4716654,LA28 venue,LA,outdoor,Para triathlon; marathon start,1156,646,L05,SMO,4.8
+V53,Venice Beach Boardwalk,33.97815465,-118.4667757,LA28 venue,LA,outdoor,Para athletics marathon (start at Venice Beach; course to be announced),1156,646,L05,SMO,5.1
+V54,Whittier Narrows Clay Shooting Center,34.03889319,-118.0695815,LA28 venue,LA,outdoor,,1153,663,L30,EMT,6.1
+Z1,The Original Farmers Market,34.0721,-118.3611,World Cup fan zone,LA,outdoor,,1152,650,L07,SMO,9.8
+Z2,City of Downey,33.94,-118.133,World Cup fan zone,LA,outdoor,,1158,661,L29,LGB,14.3
+Z3,Los Angeles Union Station,34.056,-118.2365,World Cup fan zone,LA,outdoor,,1153,656,L23,HHR,17.4
+Z4,Hansen Dam Lake,34.2615,-118.3869,World Cup fan zone,LA,outdoor,,1144,649,L06,WHP,2.4
+Z5,Earvin 'Magic' Johnson Park,33.917,-118.24,World Cup fan zone,LA,outdoor,,1159,656,L24,HHR,8.8
+Z6,Whittier Narrows Recreation Area,34.033,-118.06,World Cup fan zone,LA,outdoor,,1154,664,L31,EMT,6.3
+Z7,Venice Beach,33.985,-118.4695,World Cup fan zone,LA,outdoor,,1156,646,L05,SMO,4.5
+Z8,Fairplex (Pomona),34.0849,-117.7654,World Cup fan zone,LA,outdoor,,1151,677,L35,POC,1.7
+Z9,West Harbor (San Pedro),33.74,-118.279,World Cup fan zone,LA,outdoor,,1167,654,L19,TOA,9.0
+Z10,Downtown Burbank,34.1808,-118.309,World Cup fan zone,LA,outdoor,,1147,653,L13,BUR,5.1

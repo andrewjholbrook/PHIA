@@ -1,0 +1,120 @@
+# HEAT26_Retrospective -- heat at the LA28 venues and World Cup sites, summer 2026, from hourly ASOS observations.
+# Every assumption in one place, with its source. The frame (period, windows, horizons, engine) is that of
+# AQI26_Retrospective v2 so that the two chains can be read together site by site and day by day.
+period:
+  start: "2026-05-01"        # engine warm-up from 1 May (six weeks before the first analysis day)
+  end:   "2026-08-31"
+  analysis_windows: [["2026-06-11", "2026-07-30"], ["2026-08-15", "2026-08-27"]]   # World Cup u Olympic u Paralympic dates (2026 calendar)
+  analysis: ["2026-06-11", "2026-08-27"]
+  world_cup: ["2026-06-11", "2026-07-19"]
+  games_window_2026: ["2026-07-14", "2026-07-30"]
+  paralympic_window_2026: ["2026-08-15", "2026-08-27"]
+  timezone_offset_hours: -7   # Pacific Daylight Time; observations are stamped UTC by the archive
+
+stations:
+  dir: "data/raw/asos"
+  # Iowa Environmental Mesonet ASOS download service (cgi-bin/request/asos.py): routine hourly METARs (report_type=3),
+  # fields tmpf, dwpf, relh, lon, lat; 1 May-31 August 2026, UTC. Fetched 22 October 2026.
+  ids: [LAX, HHR, SMO, BUR, VNY, WHP, EMT, POC, LGB, TOA, FUL, SNA, ONT, CNO]
+  names:
+    LAX: "Los Angeles International"
+    HHR: "Hawthorne"
+    SMO: "Santa Monica"
+    BUR: "Burbank"
+    VNY: "Van Nuys"
+    WHP: "Whiteman (Pacoima)"
+    EMT: "El Monte"
+    POC: "Brackett Field (La Verne)"
+    LGB: "Long Beach"
+    TOA: "Torrance"
+    FUL: "Fullerton"
+    SNA: "John Wayne (Santa Ana)"
+    ONT: "Ontario"
+    CNO: "Chino"
+  # NWS public forecast zones in which each station lies (names as the VTEC archive prints them); a coastal station
+  # is matched to both the beach and the inland-coast zone since heat products name them together.
+  zones:
+    LAX: ["Los Angeles County Beaches", "Los Angeles County Inland Coast including Downtown Los Angeles"]
+    SMO: ["Los Angeles County Beaches", "Los Angeles County Inland Coast including Downtown Los Angeles"]
+    HHR: ["Los Angeles County Inland Coast including Downtown Los Angeles"]
+    TOA: ["Los Angeles County Inland Coast including Downtown Los Angeles", "Palos Verdes Hills"]
+    LGB: ["Los Angeles County Inland Coast including Downtown Los Angeles", "Los Angeles County Beaches"]
+    BUR: ["Eastern San Fernando Valley"]
+    WHP: ["Eastern San Fernando Valley"]
+    VNY: ["Western San Fernando Valley", "Eastern San Fernando Valley"]
+    EMT: ["Los Angeles County San Gabriel Valley"]
+    POC: ["Los Angeles County San Gabriel Valley"]
+    FUL: ["Orange County Inland"]
+    SNA: ["Orange County Coastal"]
+    ONT: ["San Bernardino and Riverside County Valleys-The Inland Empire"]
+    CNO: ["San Bernardino and Riverside County Valleys-The Inland Empire"]
+  daily_qc_min_obs: 6          # observations required between 10:00 and 20:00 local for a valid daily maximum
+  daily_window_local: [10, 20] # hours (local) over which the daily maximum is taken to be representative
+  evening_window_local: [17, 22]
+
+sites:
+  # The smoke chain (AQI26_Retrospective, the directory beside this one) is read in place, never copied: a copy held here
+  # went stale once (it kept the smoke flag of the scheme before version 3 after the smoke chain had moved on). Paths are
+  # relative to this chain's root; run AQI26_Retrospective first (the top-level run_all.sh does).
+  aqi_sites_csv: "../AQI26_Retrospective/data/processed/sites.csv"          # the 55 sites (45 LA venues + 10 fan zones) with their AQI cells
+  aqi_venues_csv: "../AQI26_Retrospective/data/processed/venues.csv"
+  aqi_location_days_csv: "../AQI26_Retrospective/data/processed/location_days.csv"   # the smoke chain's decision forecast and outcomes per cell-day
+  aqi_series_csv: "../AQI26_Retrospective/data/processed/series_long.csv"           # the observed AQI series per cell
+  aqi_grid_summary_npz: "../AQI26_Retrospective/data/processed/la_grid_summary.npz"  # the gridded seasonal summary behind the map
+  advisories_csv: "../AQI26_Retrospective/data/external/advisories_2026.csv"         # the air district's smoke advisories
+  events_csv: "../AQI26_Retrospective/data/external/events_summer_2026.csv"          # the event list shared by the two chains
+
+heat_index:
+  # NWS heat index (Rothfusz 1990 regression with the NWS low- and high-humidity adjustments), in degrees F,
+  # from air temperature and relative humidity; the simple average formula applies below 80 F.
+  method: "NWS Rothfusz with adjustments"
+
+decision_bands:
+  # NWS heat index categories (weather.gov/safety/heat-index): Caution 80-90 F, Extreme Caution 90-103 F,
+  # Danger 103-124 F, Extreme Danger 125 F and above. VERIFY from Extreme Caution, ACT from Danger. Illustrative;
+  # the owner's thresholds (HeatRisk level, the forecast office's advisory criteria, a WBGT policy) replace them.
+  verify: 90
+  act: 103
+  upper_bound_may_raise: true
+
+nws_products:
+  dir: "data/raw/vtec"
+  files: ["LOX_2026.json", "SGX_2026.json"]   # Iowa Environmental Mesonet VTEC event archive, fetched 22 October 2026
+  # the product read as a band: a Heat Advisory or an Extreme Heat Watch in effect = VERIFY; an Extreme Heat Warning = ACT
+  band_of_product: {"HT.Y": "VERIFY", "XH.A": "VERIFY", "XH.W": "ACT"}
+
+forecast:
+  horizons: [1, 2, 3]
+  horizon_used: 2
+  decision_forecast: auto
+  decision_candidates: [champion, mix_invsq, mix_softmax, mix_top3, median_all, mean_all, M1]
+  decision_names:
+    champion: "champion of the twenty-four models"
+    mix_invsq: "error-weighted mixture of the twenty-four models"
+    mix_softmax: "softmax-weighted mixture of the twenty-four models"
+    mix_top3: "mean of the three best models"
+    median_all: "median of the twenty-four models"
+    mean_all: "mean of the twenty-four models"
+    M1: "persistence"
+  min_history: 10
+  short_window: 3
+  long_window: 7
+  damping_phi: 0.85
+  slope_clip: 0.7
+  level_cap_factor: 3.0
+  k_trail: 20
+  ml_min_rows: 50
+  ml_refit_days: 7
+  conformal_alpha: 0.2
+  conformal_min: 3
+  aci_gamma: 0.15
+  softmax_tau_mult: 1.0
+  # version 3 of the scheme (October 2026): twenty-four models in four families (code/level_engine.py)
+  season_period: 7            # the seasonal period of the daily series (seasonal naive and seasonal mean; Theta's deseasonalisation)
+  classical_min_points: 12      # observations before the ETS / ARIMA / Theta models are fitted (M10 is issued before that)
+  arima_reselect_every: 7      # issues between re-selections of the ARIMA order by AICc (the order is refitted at every issue)
+  classical_jobs: 2             # worker processes for the classical fits (independent across series)
+
+map:
+  extent: {lon_min: -118.76, lon_max: -117.56, lat_min: 33.62, lat_max: 34.33}
+  counties_geojson: "data/external/dl/counties.json"
