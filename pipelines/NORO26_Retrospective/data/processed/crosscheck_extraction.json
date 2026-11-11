@@ -1,0 +1,21 @@
+{
+ "extraction": "data/external/LA_County_Norovirus_GII_WastewaterSCAN_2025_2026.csv",
+ "rows_extraction": 525,
+ "rows_pull_same_span": 525,
+ "span": [
+  "2025-01-01",
+  "2026-09-16"
+ ],
+ "plants": [
+  "06037-002-01-00-00",
+  "06037-003-01-00-00"
+ ],
+ "rows_in_both": 525,
+ "rows_only_in_extraction": 0,
+ "rows_only_in_pull": 0,
+ "max_rel_diff_conc": 2.523706970076058e-16,
+ "max_rel_diff_pmmov": 4.870687101752899e-16,
+ "max_abs_diff_noro_pmmov_ratio": 7.275957614183426e-12,
+ "max_rel_diff_trimmed_avg": 3.8911168963640633e-16,
+ "identical": true
+}

@@ -1,0 +1,53 @@
+{
+ "decision_forecast": "mix_softmax",
+ "rule": "auto: lowest MALE at the decision horizon over the selection year's targets",
+ "selection_window": [
+  "2024-01-01",
+  "2024-12-30"
+ ],
+ "n_selection_forecasts": 318,
+ "selection_ranking": [
+  {
+   "model": "mix_softmax",
+   "MALE": 0.3971,
+   "MAE": 6406163.7625,
+   "cov": 0.7893
+  },
+  {
+   "model": "mix_invsq",
+   "MALE": 0.3976,
+   "MAE": 6390522.3673,
+   "cov": 0.7799
+  },
+  {
+   "model": "mean_all",
+   "MALE": 0.3985,
+   "MAE": 6444124.8034,
+   "cov": 0.7893
+  },
+  {
+   "model": "median_all",
+   "MALE": 0.4001,
+   "MAE": 6424374.6266,
+   "cov": 0.7956
+  },
+  {
+   "model": "M1",
+   "MALE": 0.4178,
+   "MAE": 6452973.4413,
+   "cov": 0.7956
+  },
+  {
+   "model": "mix_top3",
+   "MALE": 0.421,
+   "MAE": 6628757.497,
+   "cov": 0.7925
+  },
+  {
+   "model": "champion",
+   "MALE": 0.4275,
+   "MAE": 6554643.5647,
+   "cov": 0.8113
+  }
+ ]
+}

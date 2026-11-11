@@ -1,0 +1,7 @@
+plant,name,short,site_id,county,population,lat,lon,samples,first_sample,last_sample,weeks,filled_weeks,below_lod,median_conc
+hyperion,Hyperion Water Reclamation Plant,Hyperion,06037-002-01-00-00,Los Angeles,4000000,33.9245,-118.429,575,2023-01-24,2026-10-18,195,0,0,8429020.95780062
+jwpcp,"A. K. Warren Water Resource Facility (JWPCP), Carson",A. K. Warren,06037-003-01-00-00,Los Angeles,3500000,33.8002,-118.283,582,2023-01-23,2026-10-18,195,0,0,10208857.4170396
+pointloma,"Point Loma Wastewater Treatment Plant, San Diego",Point Loma,06073-001-01-00-00,San Diego,2200000,32.676,-117.242,548,2023-01-23,2026-10-18,195,0,0,9236876.594069576
+ontario,"IEUA Regional Plant 1, Ontario",Ontario (RP-1),06071-002-01-00-00,San Bernardino,890000,34.033,-117.605,556,2023-01-23,2026-10-15,195,5,0,9320351.84221097
+riverside,Riverside Water Quality Control Plant,Riverside,06065-001-01-00-00,Riverside,350000,33.962,-117.442,582,2023-01-25,2026-10-16,195,0,0,7729068.579149429
+indio,"Valley Sanitary District, Indio",Indio,06065-002-01-00-00,Riverside,91765,33.719,-116.209,586,2023-01-23,2026-10-16,195,0,0,11158519.552309

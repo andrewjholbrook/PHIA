@@ -1,0 +1,87 @@
+# NORO26_Retrospective, version 2 (the CDPH edition) -- norovirus GII in Southern California wastewater, forecast two weeks
+# ahead as issued and read as activity bands, 2025 through the 2026 World Cup, Olympic and Paralympic dates.
+# Every assumption in one place, with its source. The engine is the one shared with AQI26 and HEAT26.
+
+source:
+  # California Department of Public Health, Cal-SuWers wastewater surveillance data (NWSS format), open data portal.
+  # Dataset page: https://data.ca.gov/dataset/cdph-wastewater-surveillance-data-california
+  # Datastore (CKAN) resource on data.chhs.ca.gov, queried by SQL on 27 October 2026 (code/00_fetch_data.py):
+  ckan_sql: "https://data.chhs.ca.gov/api/3/action/datastore_search_sql"
+  resource_id: "2742b824-3736-4292-90a9-7fad98e94c06"
+  pcr_target: "nov gii"             # norovirus GII; lab VLT (Verily, the WastewaterSCAN laboratory); copies per g dry sludge
+  raw_csv: "data/raw/cdph_nov_gii_socal.csv"
+  # the Southern California plants with norovirus GII reported through October 2026. The region's other series ended in 2023-2024
+  # and are not used: the three Laguna Niguel sites (Orange County's only ones), Lancaster, Redlands, Oxnard, Camarillo, South San
+  # Diego, and a 23-sample sub-sewershed series at LAX (March-May 2023). Coordinates are the plants' locations (for the map).
+  plants:
+    hyperion:  {site_id: "06037-002-01-00-00", name: "Hyperion Water Reclamation Plant", short: "Hyperion", county: "Los Angeles", population: 4000000, lat: 33.9245, lon: -118.4290}
+    jwpcp:     {site_id: "06037-003-01-00-00", name: "A. K. Warren Water Resource Facility (JWPCP), Carson", short: "A. K. Warren", county: "Los Angeles", population: 3500000, lat: 33.8002, lon: -118.2830}
+    pointloma: {site_id: "06073-001-01-00-00", name: "Point Loma Wastewater Treatment Plant, San Diego", short: "Point Loma", county: "San Diego", population: 2200000, lat: 32.6760, lon: -117.2420}
+    ontario:   {site_id: "06071-002-01-00-00", name: "IEUA Regional Plant 1, Ontario", short: "Ontario (RP-1)", county: "San Bernardino", population: 890000, lat: 34.0330, lon: -117.6050}
+    riverside: {site_id: "06065-001-01-00-00", name: "Riverside Water Quality Control Plant", short: "Riverside", county: "Riverside", population: 350000, lat: 33.9620, lon: -117.4420}
+    indio:     {site_id: "06065-002-01-00-00", name: "Valley Sanitary District, Indio", short: "Indio", county: "Riverside", population: 91765, lat: 33.7190, lon: -116.2090}
+  la_plants: [hyperion, jwpcp]
+  focus_plant: hyperion
+
+series:
+  calendar_start: "2023-01-23"      # first Monday on which every plant has a sample (Riverside begins 25 January 2023)
+  calendar_end: "2026-10-12"        # last complete week in the 27 October 2026 pull (samples to 21 October)
+  primary: "conc"                   # weekly median of log concentration, copies per g dry solids (the series of the paper)
+  variant: "pmmov"                  # weekly median of log(noro / PMMoV x 1e6), the dashboard's normalised series (sensitivity)
+  lod_rule: "half the plant's smallest positive value"   # no sample in the pull is at or below the limit of detection
+  gap_fill: "log-linear interpolation between neighbouring weeks, flagged; filled weeks are not scored as outcomes"
+
+period:
+  analysis: ["2025-01-06", "2026-10-12"]     # target weeks that are scored and shown (Mondays)
+  selection: ["2024-01-01", "2024-12-30"]    # target weeks on which the decision forecast is selected, out of sample
+  world_cup: ["2026-06-08", "2026-07-13"]    # weeks containing 11 June - 19 July 2026
+  olympic_2026: ["2026-07-13", "2026-07-27"] # weeks containing the LA28 Olympic dates on the 2026 calendar, 14-30 July
+  paralympic_2026: ["2026-08-10", "2026-08-24"]   # weeks containing the Paralympic dates, 15-27 August
+  super_bowl: "2027-02-14"
+
+forecast:
+  horizons: [1, 2, 3]               # weeks
+  horizon_used: 2                   # the lead time of outbreak readiness: inspections, messaging, staffing
+  decision_forecast: auto           # selected among the candidates by MALE over the selection year's targets
+  decision_candidates: [champion, mix_invsq, mix_softmax, mix_top3, median_all, mean_all, M1]
+  decision_names:
+    champion: "champion of the twenty-four models"
+    mix_invsq: "error-weighted mixture of the twenty-four models"
+    mix_softmax: "softmax-weighted mixture of the twenty-four models"
+    mix_top3: "mean of the three best models"
+    median_all: "median of the twenty-four models"
+    mean_all: "mean of the twenty-four models"
+    M1: "persistence"
+  min_history: 10
+  short_window: 3                   # weeks
+  long_window: 8                    # weeks
+  damping_phi: 0.85
+  slope_clip: 0.6                   # per week on the log scale
+  level_cap_factor: 5.0
+  k_trail: 20
+  ml_min_rows: 50
+  ml_refit_days: 1                  # refitted every week
+  conformal_alpha: 0.2
+  conformal_min: 3
+  aci_gamma: 0.15
+  softmax_tau_mult: 1.0
+  season_feature: isoweek
+  # version 3 of the scheme (October 2026): twenty-four models in four families (code/level_engine.py)
+  season_period: 52            # the seasonal period of the weekly series (seasonal naive and seasonal mean; Theta's deseasonalisation)
+  classical_min_points: 12      # observations before the ETS / ARIMA / Theta models are fitted (M10 is issued before that)
+  arima_reselect_every: 4      # issues between re-selections of the ARIMA order by AICc (the order is refitted at every issue)
+  classical_jobs: 2             # worker processes for the classical fits (independent across series)
+
+decision_bands:
+  # as issued: percentiles of the plant's own weekly medians over the preceding `lookback_weeks` (the issue week excluded),
+  # in the spirit of WastewaterSCAN's low / medium / high categories; illustrative, the owners' thresholds replace them
+  q_verify: 75
+  q_act: 90
+  lookback_weeks: 52
+  min_history_weeks: 20
+  fixed_thresholds_sensitivity: true   # the plant's percentiles over all of 2023-2024, held fixed, as a reported sensitivity
+  short_lookback_weeks: 13             # a second sensitivity: the same percentiles over the preceding quarter, the summer read against its own baseline
+
+map:
+  extent: {lon_min: -118.75, lon_max: -115.95, lat_min: 32.45, lat_max: 34.45}
+  counties_geojson: "data/external/counties.json"
