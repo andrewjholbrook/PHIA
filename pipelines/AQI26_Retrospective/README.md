@@ -1,7 +1,7 @@
 <h1 align="center">AQI26_Retrospective, version 2 (the grid edition)</h1>
 <p align="center"><b>Two-day-ahead PM<sub>2.5</sub> forecasts at the LA28 venues and the World Cup fan zones —<br>the smoke and fireworks of summer 2026 as they would have been flagged, on AirNow's daily grids</b></p>
 <p align="center">
-<i>PHIA · Public Health Intelligence in Action · UCLA Fielding School of Public Health, with the Georgetown / MedStar Health Security Operations Center</i><br>
+<i>PHIA · Public Health Intelligence for Action · UCLA Fielding School of Public Health, with the Georgetown / MedStar Health Security Operations Center</i><br>
 <sub>Python 3 · pandas · scikit-learn · rasterio · matplotlib · regenerable with <code>bash run_all.sh</code> (about an hour on two cores, most of it the stress test)</sub>
 </p>
 
