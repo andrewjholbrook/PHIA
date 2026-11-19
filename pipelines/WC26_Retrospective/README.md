@@ -1,7 +1,7 @@
 <h1 align="center">WC26_Retrospective</h1>
 <p align="center"><b>Measles importation pressure on Southern California airports —<br>the 2026 World Cup as observed, the 2028 Games as projected</b></p>
 <p align="center">
-<i>PHIA · Public Health Intelligence in Action (called PHILA until October 2026) · UCLA Fielding School of Public Health, with the Georgetown / MedStar Health Security Operations Center</i><br>
+<i>PHIA · Public Health Intelligence for Action (called PHILA until October 2026) · UCLA Fielding School of Public Health, with the Georgetown / MedStar Health Security Operations Center</i><br>
 <sub>Python 3.13 · pandas · scikit‑learn · networkx · LaTeX · fully regenerable with <code>bash run_all.sh</code></sub>
 </p>
 
@@ -371,7 +371,7 @@ number follow.
 
 ## Citing
 
-This chain is the measles demonstration of *Public Health Intelligence in Action: Lessons from the '26 World Cup
+This chain is the measles demonstration of *Public Health Intelligence for Action: Lessons from the '26 World Cup
 and roadmap for the '28 Games* (in preparation); cite the paper. The wastewater compilation is HSOC's; CDC and
 Verily are its sources.
 

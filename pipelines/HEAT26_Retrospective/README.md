@@ -1,7 +1,7 @@
 <h1 align="center">HEAT26_Retrospective</h1>
 <p align="center"><b>Two-day-ahead heat index at the LA28 venues and the World Cup fan zones, read together with the smoke chain —<br>the heat of summer 2026 as it would have been flagged, from hourly airport observations and the Weather Service's own products</b></p>
 <p align="center">
-<i>PHIA · Public Health Intelligence in Action · UCLA Fielding School of Public Health, with the Georgetown / MedStar Health Security Operations Center</i><br>
+<i>PHIA · Public Health Intelligence for Action · UCLA Fielding School of Public Health, with the Georgetown / MedStar Health Security Operations Center</i><br>
 <sub>Python 3 · pandas · scikit-learn · statsmodels · LightGBM · matplotlib · regenerable with <code>bash run_all.sh</code> (about half an hour on two cores)</sub>
 </p>
 

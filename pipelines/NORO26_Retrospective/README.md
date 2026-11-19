@@ -1,7 +1,7 @@
 <h1 align="center">NORO26_Retrospective</h1>
 <p align="center"><b>Norovirus GII in the sewersheds of Southern California, forecast two weeks ahead as issued and read as activity bands —<br>2025 through the World Cup, Olympic and Paralympic weeks of 2026, from the state's open wastewater surveillance data</b></p>
 <p align="center">
-<i>PHIA · Public Health Intelligence in Action · UCLA Fielding School of Public Health, with the Georgetown / MedStar Health Security Operations Center</i><br>
+<i>PHIA · Public Health Intelligence for Action · UCLA Fielding School of Public Health, with the Georgetown / MedStar Health Security Operations Center</i><br>
 <sub>Python 3 · pandas · scikit-learn · statsmodels · LightGBM · matplotlib · regenerable with <code>bash run_all.sh</code> (under an hour on two cores, most of it the engine's runs)</sub>
 </p>
 
