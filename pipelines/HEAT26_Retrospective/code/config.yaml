@@ -118,3 +118,19 @@ forecast:
 map:
   extent: {lon_min: -118.76, lon_max: -117.56, lat_min: 33.62, lat_max: 34.33}
   counties_geojson: "data/external/dl/counties.json"
+
+# ---- sensitivity analysis: estimated wet-bulb globe temperature (code/07_wbgt_sensitivity.py, code/wbgt.py) -------------
+# The station files hold air temperature and humidity but neither wind, nor cloud, nor pressure, so the estimate is a
+# bracket under stated assumptions, not a reading: full shade below, a cloudless sky above, and a light wind.
+wbgt:
+  model: "Liljegren et al. 2008"          # heat-balance model of the natural wet bulb and the globe (J Occup Environ Hyg 5:645-655)
+  clear_sky: [1098.0, 0.057]              # Haurwitz model, GHI = a cos(z) exp(-b / cos(z)) W/m2 (Reno, Hansen & Stein 2012, SAND2012-2389, eq. 18)
+  wind_ms: {low: 1.0, central: 2.0, high: 4.0}   # assumed wind speed at 2 m; an assumption, with its range
+  pressure_mb: 1013.25                    # standard sea-level pressure
+  pressure_check_mb: 963.25               # 50 mb lower, to bound what the stations' altitude can change
+  levels_c: [25, 28, 30]                  # reference levels, degrees C WBGT: OSHA, Heat Hazard Recognition, Table 2 (adapted from NIOSH
+                                          # 2016): moderate work, unacclimatized 25 and acclimatized 28; light work, acclimatized 30. Above 28 the
+                                          # ACSM position stand (Armstrong et al. 2007) advises considering cancelling continuous competitive events.
+  level_main_c: 28
+  reference: "data/external/wbgt_reference.csv"   # 1,008 cases computed with the reference program (WBGT version 1.1, J. C. Liljegren, Argonne)
+  reference_tolerance_c: 0.05             # code/wbgt.py must reproduce every reference value within this

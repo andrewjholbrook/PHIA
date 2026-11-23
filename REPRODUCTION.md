@@ -77,6 +77,17 @@ included, and the 209th is `map_colors.tex`, which differs in that comment line 
 `tools/check.py` pass. The steps upstream of the forecast archives (data, forecasts, sensitivity re-run, stress tests)
 were not touched by the move and were not rerun.
 
+## Check of 22 November 2026: a step added to the heat chain
+
+Step 07 of the heat chain (the sensitivity analysis in an estimated wet-bulb globe temperature) was added, and
+`bash run_all.sh --only heat26 --downstream` was run here (20 seconds). Every file that steps 03 to 05 write came out
+identical byte for byte, figures included: git reports none of them changed, and `data/PROVENANCE.md` records again
+the hashes of 10 November. `derived/numbers_value.tex` is unchanged. The new step wrote six files; run twice more, it wrote the same six, byte for
+byte. The five checks of `tools/check.py` pass (1,541 macros in 12 files, 113 of them new). The series, the forecast
+archive, and the stress test were not rerun, and `tools/rebuild_check.sh` was not run: the new step reads
+`hourly.csv`, `daily.csv`, `location_days.csv`, and `site_days.csv`, which a rebuild from the raw inputs writes before
+it, and `data/external/wbgt_reference.csv`, which is an input.
+
 ## What this does not show
 
 The rebuild ran on one kind of machine, the same kind as the original runs. The seven files that agree only to
