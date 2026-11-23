@@ -83,10 +83,14 @@ Step 07 of the heat chain (the sensitivity analysis in an estimated wet-bulb glo
 `bash run_all.sh --only heat26 --downstream` was run here (20 seconds). Every file that steps 03 to 05 write came out
 identical byte for byte, figures included: git reports none of them changed, and `data/PROVENANCE.md` records again
 the hashes of 10 November. `derived/numbers_value.tex` is unchanged. The new step wrote six files; run twice more, it wrote the same six, byte for
-byte. The five checks of `tools/check.py` pass (1,541 macros in 12 files, 113 of them new). The series, the forecast
-archive, and the stress test were not rerun, and `tools/rebuild_check.sh` was not run: the new step reads
-`hourly.csv`, `daily.csv`, `location_days.csv`, and `site_days.csv`, which a rebuild from the raw inputs writes before
-it, and `data/external/wbgt_reference.csv`, which is an input.
+byte. The five checks of `tools/check.py` pass (1,541 macros in 12 files, 113 of them new).
+
+The heat chain was then rebuilt from its raw inputs in a clean copy: the code and raw inputs of the committed tree,
+none of its outputs, and beside it the smoke-chain files that it reads (`bash run_all.sh --no-stress`, 5 minutes on
+two cores). `tools/compare_trees.py` compared the 45 files that the rebuild wrote, the six new ones among them, with
+those held here: 43 are identical byte for byte, figures included, and 2 have the same content (the two gzip archives
+of the forecasts, which differ in the gzip header). The stress test and its five files were left out of that rebuild,
+and the other three chains were not rebuilt.
 
 ## What this does not show
 
