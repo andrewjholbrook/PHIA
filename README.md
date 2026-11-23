@@ -1,7 +1,7 @@
 # PHIA
 
-Public Health Intelligence for Action: the analyses behind "Public Health Intelligence for Action: Lessons from the '26
-World Cup and roadmap for the '28 Games". The repository holds four retrospective pipelines, their raw inputs, and
+Public Health Intelligence for Action: the analyses behind "Public Health Intelligence for Action: Lessons from the 2026
+World Cup and a roadmap for the 2028 Games". The repository holds four retrospective pipelines, their raw inputs, and
 everything they produce. One command rebuilds every number, table, and figure of the paper from the raw inputs. The
 manuscript is not kept here.
 
@@ -30,7 +30,8 @@ PHIA/
 Each pipeline has the same shape: `code/` (numbered scripts, and `config.yaml` with every assumption and its source),
 `data/raw/` and `data/external/` (inputs), `data/processed/` (outputs; `data/PROVENANCE.md` lists the script, time, and
 hash of each), `figures/`, and `tex/` (every number as a LaTeX macro in `numbers.tex` and `numbers_stress.tex`, and the
-tables as `tab_*.tex`). Each has its own README with the data, the method, and the results.
+tables as `tab_*.tex`; the heat chain also writes `numbers_wbgt.tex`, its sensitivity analysis in an estimated wet-bulb
+globe temperature). Each has its own README with the data, the method, and the results.
 
 ## Rebuilding
 
@@ -108,5 +109,9 @@ from a fresh history.
 
 ## Licence
 
-The MIT licence in `LICENSE` covers the code. The data keep the terms of their sources (each pipeline's README and
-data notes list them), and the three font files are under the GUST Font License (`pipelines/_shared/fonts`).
+The MIT licence in `LICENSE` covers the code, with one exception: `pipelines/HEAT26_Retrospective/code/wbgt.py` is a
+rewrite of the WBGT program of J. C. Liljegren (Argonne National Laboratory) and keeps that program's open-source
+notice at its head. As that notice asks: this product includes software produced by UChicago Argonne, LLC under
+Contract No. DE-AC02-06CH11357 with the Department of Energy. The data keep the terms of their sources (each
+pipeline's README and data notes list them), and the three font files are under the GUST Font License
+(`pipelines/_shared/fonts`).

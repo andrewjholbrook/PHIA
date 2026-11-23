@@ -1,5 +1,42 @@
 # Changes
 
+## 22 November 2026: the heat chain's summer in an estimated wet-bulb globe temperature
+
+A sensitivity analysis that K. C. Nadeau suggested in her comments on the paper: the heat chain's bands are heat-index
+categories from airport observations, and guidance for outdoor work and for sport is written in the wet-bulb globe
+temperature (WBGT). Nothing that existed changes: after `bash run_all.sh --only heat26 --downstream` every earlier
+output of the heat chain is identical byte for byte, and `derived/numbers_value.tex` with them.
+
+**Added**
+
+- `pipelines/HEAT26_Retrospective/code/07_wbgt_sensitivity.py` (step 07 of the heat chain, in full and `--downstream`
+  runs; seconds). The station files hold temperature and humidity but neither wind, nor cloud, nor pressure, so the
+  step brackets the WBGT instead of computing it: in full shade (0.7 Tw + 0.3 Ta; no assumption about sun or wind) and
+  in the sun under a cloudless sky with a wind of 2 m/s at 2 m (1 and 4 m/s as its range). It forms daily maxima as
+  the heat index does and counts them at 25, 28 and 30 C beside the heat-index bands, for the station-days of the
+  analysis windows and the Olympic and Paralympic venue-days. Outputs: `data/processed/wbgt_daily.csv`,
+  `wbgt_location_days.csv`, `wbgt_summary.json`, `tex/numbers_wbgt.tex` (113 macros, `\heatwbgt...`),
+  `tex/tab_wbgt.tex`, `figures/heat_wbgt.pdf`. The assumptions and the reference levels are in the chain's
+  `config.yaml` (`wbgt`), with their sources; the method, the results and the reading are in its README.
+- `pipelines/HEAT26_Retrospective/code/wbgt.py`: the heat-balance model of Liljegren et al. (2008) for arrays, a NumPy
+  rewrite of the authors' WBGT program (version 1.1), with the sun's position and the Haurwitz clear-sky irradiance.
+  It keeps that program's open-source notice (Argonne National Laboratory), which the licence section of `README.md`
+  now mentions.
+- `pipelines/HEAT26_Retrospective/data/external/wbgt_reference.csv`: 1,008 cases computed with the authors' C code.
+  Step 07 recomputes them first and stops if any differs by more than 0.05 C; the largest difference in WBGT is
+  0.015 C, inside the program's own stopping tolerance.
+
+**Not done**
+
+- The forecasts were not rerun on the estimate, and the chain's bands are unchanged.
+- Wind and sky cover were not fetched. The Iowa Environmental Mesonet has both (`sknt`, `skyc1` to `skyc4`); the
+  files of 22 October hold `tmpf`, `dwpf` and `relh`, and the analysis was made from those.
+
+**Changed**
+
+- *The paper's title* as the two README files quote it (`README.md`, `pipelines/WC26_Retrospective/README.md`): now
+  "Public Health Intelligence for Action: Lessons from the 2026 World Cup and a roadmap for the 2028 Games".
+
 ## 10 November 2026: one repository
 
 The four pipelines, kept until now as four separate archives, are joined here with one run script and one pinned

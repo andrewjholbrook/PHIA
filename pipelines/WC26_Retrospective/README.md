@@ -371,8 +371,8 @@ number follow.
 
 ## Citing
 
-This chain is the measles demonstration of *Public Health Intelligence for Action: Lessons from the '26 World Cup
-and roadmap for the '28 Games* (in preparation); cite the paper. The wastewater compilation is HSOC's; CDC and
+This chain is the measles demonstration of *Public Health Intelligence for Action: Lessons from the 2026 World Cup
+and a roadmap for the 2028 Games* (in preparation); cite the paper. The wastewater compilation is HSOC's; CDC and
 Verily are its sources.
 
 Methods draw on Brockmann & Helbing (2013) for effective distance, Gibbs & Candès (2021) for

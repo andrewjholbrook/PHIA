@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Rebuild everything from the raw inputs: hourly observations -> daily heat index -> forecasts -> bands, products,
-# events, joint flag -> figures -> tables. The raw inputs under data/raw/ are committed; code/00_fetch_data.py
-# re-downloads them from the Iowa Environmental Mesonet when needed.
+# events, joint flag -> figures -> tables -> the same summer in an estimated wet-bulb globe temperature. The raw inputs
+# under data/raw/ are committed; code/00_fetch_data.py re-downloads them from the Iowa Environmental Mesonet when needed.
 #
 #   bash run_all.sh               full run (about half an hour on two cores: the engine and the stress test)
 #   bash run_all.sh --downstream  reuse the series, the forecast archive and the stress test of the last full run and redo the
-#                                 bands, products, events, joint flag, figures and tables (a minute)
+#                                 bands, products, events, joint flag, figures, tables and the WBGT sensitivity analysis (a minute)
 #   bash run_all.sh --no-stress   skip the stress test (step 06)
 #
 # This chain reads the smoke chain in place (sites, series, decision forecast and outcomes; code/config.yaml, `sites`) and keeps
@@ -37,4 +37,5 @@ step "05 tables";                               python3 code/05_tables.py
 if [ "$DOWN" -eq 0 ] && [ "$STRESS" -eq 1 ]; then
   step "06 stress test (two engine runs)";    python3 code/06_stress_test.py       # severe heat scenarios replayed as issued (two engine runs)
 fi
-echo "done: tex/numbers.tex, tex/tab_*.tex, tex/numbers_stress.tex, figures/*.pdf"
+step "07 WBGT sensitivity analysis";            python3 code/07_wbgt_sensitivity.py  # estimated wet-bulb globe temperature, shade to sun; seconds
+echo "done: tex/numbers.tex, tex/tab_*.tex, tex/numbers_stress.tex, tex/numbers_wbgt.tex, figures/*.pdf"

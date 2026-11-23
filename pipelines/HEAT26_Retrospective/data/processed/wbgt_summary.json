@@ -1,0 +1,191 @@
+{
+ "n_station_days": 882,
+ "n_days": 63,
+ "wind": {
+  "low": 1.0,
+  "central": 2.0,
+  "high": 4.0
+ },
+ "pressure_mb": 1013.25,
+ "levels_c": [
+  25,
+  28,
+  30
+ ],
+ "level_main_c": 28,
+ "reference_cases": 1008,
+ "reference_max_abs_diff": {
+  "cza": 4.863309666092164e-08,
+  "fdir": 4.69101030242669e-08,
+  "tg": 0.0167487195188194,
+  "tnwb": 0.017581598823163347,
+  "tpsy": 0.01570117858868514,
+  "wbgt": 0.014941197660853334
+ },
+ "counts": {
+  "shade": {
+   "25": 177,
+   "28": 5,
+   "30": 0
+  },
+  "sun_high": {
+   "25": 575,
+   "28": 215,
+   "30": 45
+  },
+  "sun_central": {
+   "25": 681,
+   "28": 376,
+   "30": 143
+  },
+  "sun_low": {
+   "25": 831,
+   "28": 565,
+   "30": 327
+  }
+ },
+ "days_at_main": {
+  "shade": 3,
+  "sun_high": 35,
+  "sun_central": 46,
+  "sun_low": 53
+ },
+ "median": {
+  "shade": 22.7,
+  "sun_high": 26.2,
+  "sun_central": 27.4,
+  "sun_low": 29.0
+ },
+ "maximum": {
+  "shade": 28.4,
+  "sun_high": 31.7,
+  "sun_central": 32.9,
+  "sun_low": 34.5
+ },
+ "sun_max": {
+  "value": 32.9,
+  "station": "Chino",
+  "day": "2026-08-27",
+  "heat_index": 104.4
+ },
+ "shade_max": {
+  "value": 28.4,
+  "station": "Chino",
+  "day": "2026-08-26"
+ },
+ "sun_minus_shade": {
+  "median": 4.700000000000003,
+  "min": 3.1000000000000014,
+  "max": 5.100000000000001
+ },
+ "low_wind_delta": {
+  "median": 1.6000000000000014,
+  "max": 1.8000000000000007
+ },
+ "high_wind_delta": {
+  "median": 1.2999999999999972,
+  "max": 1.4000000000000021
+ },
+ "wind_span_median": 2.8999999999999986,
+ "pressure_delta_max": 0.20000000000000284,
+ "n_routine": 630,
+ "n_verify": 252,
+ "routine": {
+  "shade": {
+   "25": 0,
+   "28": 0,
+   "30": 0
+  },
+  "sun_high": {
+   "25": 323,
+   "28": 10,
+   "30": 0
+  },
+  "sun_central": {
+   "25": 429,
+   "28": 124,
+   "30": 0
+  },
+  "sun_low": {
+   "25": 579,
+   "28": 313,
+   "30": 81
+  }
+ },
+ "verify": {
+  "shade": {
+   "25": 177,
+   "28": 5,
+   "30": 0
+  },
+  "sun_high": {
+   "25": 252,
+   "28": 205,
+   "30": 45
+  },
+  "sun_central": {
+   "25": 252,
+   "28": 252,
+   "30": 143
+  },
+  "sun_low": {
+   "25": 252,
+   "28": 252,
+   "30": 246
+  }
+ },
+ "verify_below_main_sun": 0,
+ "rank_corr_sun": 0.9678761105897556,
+ "rank_corr_shade": 0.973339119097108,
+ "hour_sun_median": 13.88,
+ "hour_hi_median": 14.85,
+ "ghi_at_max_median": 953.0,
+ "product_days_at_main_sun": 223,
+ "olympic": {
+  "venue_days": 527,
+  "shade": {
+   "25": 122,
+   "28": 0,
+   "30": 0
+  },
+  "sun_high": {
+   "25": 523,
+   "28": 168,
+   "30": 10
+  },
+  "sun_central": {
+   "25": 527,
+   "28": 305,
+   "30": 95
+  },
+  "sun_low": {
+   "25": 527,
+   "28": 523,
+   "30": 264
+  }
+ },
+ "paralympic": {
+  "venue_days": 156,
+  "shade": {
+   "25": 53,
+   "28": 0,
+   "30": 0
+  },
+  "sun_high": {
+   "25": 142,
+   "28": 61,
+   "30": 4
+  },
+  "sun_central": {
+   "25": 156,
+   "28": 110,
+   "30": 40
+  },
+  "sun_low": {
+   "25": 156,
+   "28": 139,
+   "30": 97
+  }
+ },
+ "filled_station_days": 8
+}
