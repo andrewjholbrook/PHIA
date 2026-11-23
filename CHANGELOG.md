@@ -32,6 +32,11 @@ output of the heat chain is identical byte for byte, and `derived/numbers_value.
 - Wind and sky cover were not fetched. The Iowa Environmental Mesonet has both (`sknt`, `skyc1` to `skyc4`); the
   files of 22 October hold `tmpf`, `dwpf` and `relh`, and the analysis was made from those.
 
+**Changed**
+
+- *The paper's title* as the two README files quote it (`README.md`, `pipelines/WC26_Retrospective/README.md`): now
+  "Public Health Intelligence for Action: Lessons from the 2026 World Cup and a roadmap for the 2028 Games".
+
 ## 10 November 2026: one repository
 
 The four pipelines, kept until now as four separate archives, are joined here with one run script and one pinned

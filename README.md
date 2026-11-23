@@ -1,7 +1,7 @@
 # PHIA
 
-Public Health Intelligence for Action: the analyses behind "Public Health Intelligence for Action: Lessons from the '26
-World Cup and roadmap for the '28 Games". The repository holds four retrospective pipelines, their raw inputs, and
+Public Health Intelligence for Action: the analyses behind "Public Health Intelligence for Action: Lessons from the 2026
+World Cup and a roadmap for the 2028 Games". The repository holds four retrospective pipelines, their raw inputs, and
 everything they produce. One command rebuilds every number, table, and figure of the paper from the raw inputs. The
 manuscript is not kept here.
 
