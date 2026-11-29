@@ -124,7 +124,8 @@ MANUAL = [
                      "plant_code, plant_city, plant_country, plant_zipcode, sewershed_population, "
                      "plant_latitude, plant_longitude (Verily only), county_fips, counties_served, "
                      "sample_collection_date, pathogen, unit (liter / gram), copies_per_unit, "
-                     "copies_per_pmmov, lod (CDC only). 36,935 samples, 830 plants, 50 states.",
+                     "copies_per_pmmov, lod (CDC only). 36,935 rows, 830 plant identifiers, 50 states; "
+                     "3,022 CDC rows repeat Verily samples and are removed by 03b_wastewater_signal.py.",
          licence="CDC: US Government work, public domain; Verily: published for public health use. "
                  "Redistributed here as received from HSOC.",
          use="Domestic measles landscape: state allocation of the US forecast by current "

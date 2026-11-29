@@ -378,14 +378,20 @@ def main() -> None:
         Sw = pd.read_csv(PROC / "wastewater_samples.csv.gz", usecols=["plant_id", "plant_state", "date", "detected", "source"])
         Mw = pd.read_csv(PROC / "wastewater_state_monthly.csv")
         la_ww = pd.read_csv(PROC / "wastewater_la_county.csv", parse_dates=["date"])
+        rep = pd.read_csv(PROC / "wastewater_repeated.csv")
+        n_both = int((rep.rows_kept > 0).sum())      # CDC plants that are also Verily plants: counted once
         pm = CFG["timeseries"]["plot_months"]
         x0 = pd.Timestamp(pm[0] + "-01"); x1 = pd.Timestamp(pm[-1] + "-01") + pd.offsets.MonthEnd(0)
         la_win = la_ww[(la_ww.date >= x0) & (la_ww.date <= x1)]
         wc_issue = CFG["forecast"]["wc26_issue"]
         Aw = Mw[Mw.issue == wc_issue].set_index("state_iso")
-        det_dates = sorted(la_ww[la_ww.detected].date.dt.strftime("%-d %B").tolist())
+        det_dates = [d.strftime("%-d %B") for d in sorted(la_ww[la_ww.detected].date)]    # in order of date, not of text
         macros.update({
-            "wwSamples": fmt(len(Sw)), "wwPlants": fmt(Sw.plant_id.nunique()), "wwStates": fmt(Sw.plant_state.nunique()),
+            "wwSamples": fmt(len(Sw)), "wwPlants": fmt(Sw.plant_id.nunique() - n_both), "wwStates": fmt(Sw.plant_state.nunique()),
+            "wwPlantsCDC": fmt(Sw[Sw.source != "Verily"].plant_id.nunique()), "wwPlantsScan": fmt(Sw[Sw.source == "Verily"].plant_id.nunique()),
+            "wwPlantsBoth": fmt(n_both), "wwRepeatedRows": fmt(int(rep.rows_removed.sum())), "wwRepeatedPlants": fmt(len(rep)),
+            "wwRepeatedFirstDate": pd.to_datetime(rep.first_date).min().strftime("%-d %B"),
+            "wwRepeatedLastDate": pd.to_datetime(rep.last_date).max().strftime("%-d %B %Y"),
             "wwDetections": fmt(Sw.detected.sum()), "wwDetectPct": fmt(100 * Sw.detected.mean(), 1),
             "wwFirstDate": pd.to_datetime(Sw.date).min().strftime("%-d %B"), "wwLastDate": pd.to_datetime(Sw.date).max().strftime("%-d %B %Y"),
             "wwLAsamples": fmt(len(la_ww)), "wwLAplants": fmt(la_ww.plant_id.nunique()), "wwLAdetections": fmt(la_ww.detected.sum()),

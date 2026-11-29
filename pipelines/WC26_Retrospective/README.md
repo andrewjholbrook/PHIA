@@ -53,7 +53,7 @@ flowchart LR
         OF["OpenFlights<br/>airports · routes"]
         OA["OurAirports<br/>regions"]
         WB["World Bank<br/>population · GDP"]
-        WW["HSOC wastewater<br/>CDC + Verily, 36,935 samples"]
+        WW["HSOC wastewater<br/>CDC + Verily, 33,913 samples"]
     end
     subgraph code["code/"]
         A01["01 airport table"]
@@ -161,7 +161,7 @@ WC26_Retrospective/
 | **OurAirports** (public domain) | 9,000 IATA airports | ISO 3166‑2 region → US / Mexican state of each airport |
 | **World Bank WDI** (CC‑BY) | population 2024, GDP 2023 | incidence denominators; gravity model |
 | **Natural Earth** 1:110m land and admin‑1 states (public domain) | 127 land polygons; 50 states + DC | coastlines of the Equal Earth world map; state outlines of the US map |
-| **HSOC measles wastewater compilation** (CDC *Wastewater Data for Measles* + Verily public plant pages; shared by HSOC) | 36,935 samples, 885 plants, 50 states, 1 Jan – 2 Aug 2026 | domestic landscape: state allocation of the US forecast by current detections, re‑computed at every issue month; the Los Angeles County sewershed strip |
+| **HSOC measles wastewater compilation** (CDC *Wastewater Data for Measles* + Verily public plant pages; shared by HSOC) | 36,935 rows as received, 50 states, 1 Jan – 2 Aug 2026; 33,913 samples at 699 sites once the 3,022 CDC rows that repeat Verily samples are removed | domestic landscape: state allocation of the US forecast by current detections, re‑computed at every issue month; the Los Angeles County sewershed strip |
 | **JHU CSSE FIPS lookup** (CC‑BY) | states, territories, counties | state populations for the allocation; county centroids for CDC plants (published by county only) |
 | `data/external/subnational_measles_shares.csv` | US states (2 snapshots), Jalisco, Mexico City | Mexico's state split; the US case‑count split kept as a sensitivity |
 | `data/external/la_measles_events_2026.csv` | 5 airport exposure notices, 2 wastewater detections | event markers on the 2026 trend, from the HSOC situation reports |
@@ -169,9 +169,11 @@ WC26_Retrospective/
 `data/README.md` gives the exact download settings, the licence of each file and the quirks the
 code handles: foreign carriers that report to BTS with a lag (imputed, flagged), Spirit Airlines'
 shutdown on 2 May 2026 (not imputed), WHO months that are still incomplete (dropped by a
-completeness rule), the single‑vintage nature of the WHO workbook, and the two detection
+completeness rule), the single‑vintage nature of the WHO workbook, the two detection
 conventions in the wastewater file (CDC rows carry a limit of detection and a half‑LOD substitute
-for non‑detects; Verily rows report zero for non‑detects).
+for non‑detects; Verily rows report zero for non‑detects), and the WastewaterSCAN samples that the
+wastewater file holds twice (as Verily rows and again as CDC rows per gram of solids; the CDC copies
+are removed).
 
 ## Methods in brief
 
@@ -225,7 +227,12 @@ that the two summers differ only through the flows. A `la28_latest` variant (for
 through July 2026) is kept as a sensitivity.
 
 **Domestic landscape from wastewater** (`03b_wastewater_signal.py`). A sample is a detection
-when its concentration reaches the reported limit of detection (CDC) or is positive (Verily). For
+when its concentration reaches the reported limit of detection (CDC) or is positive (Verily). The
+file holds 3,022 WastewaterSCAN samples twice: as Verily rows and as CDC rows in copies per gram of
+solids, at 131 CDC plant identifiers, from 1 January to 1 March 2026. The step removes the CDC copies
+(each has a Verily row of the same state, date and concentration) and lists them in
+`data/processed/wastewater_repeated.csv`, which leaves 33,913 samples at 699 distinct sites: 582 CDC
+identifiers and 148 Verily plants, 31 of them the same plants under both sources. For
 each issue month the US national forecast is spread over states by
 $p_s = (d_s + \kappa p_0)/(n_s + \kappa)$ — detections $d_s$ among the $n_s$ samples of the 60 days
 to the issue date, shrunk towards the national rate $p_0$ with $\kappa = 25$ — times state
@@ -270,13 +277,13 @@ the Equal Earth world map (`12_map_tikz.py`) are the same pair for all origins; 
 | largest contributors, all origins | Guatemala City, Guadalajara, Salt Lake City, Puerto Vallarta, San Francisco | Guatemala City, Guadalajara, Salt Lake City, Puerto Vallarta, Dhaka |
 | largest US origins (the map) | Salt Lake City 0.42, San Francisco 0.09, Phoenix 0.07, Provo 0.06, Sacramento 0.05 | Salt Lake City 0.39, then the same four |
 
-*As issued, per 30 days* (the left panel, US origins): 0.81 (January), 2.71 (February, the peak, as the
-January surge of 847 US cases entered the forecast), 2.14, 2.38, then 0.94 in May and 0.79, 0.63 and
+*As issued, per 30 days* (the left panel, US origins): 0.81 (January), 2.50 (February, the peak, as the
+January surge of 847 US cases entered the forecast), 2.11, 2.32, then 0.94 in May and 0.79, 0.63 and
 0.68 for June–August (the low in July) as US cases climbed again (164, 170, 263 in May–July); with the
-realised WHO counts the same flows give 2.27, 1.53, 2.12, 0.79, 0.84, 0.88, 1.28 for January–July, so
+realised WHO counts the same flows give 2.27, 1.41, 2.08, 0.77, 0.84, 0.88, 1.28 for January–July, so
 the issued series over‑warned in February and April and under‑warned in January and July. LA28 under
 the same landscape: 0.66 outside / 0.75 inside the travel window in July (+14 %), 0.71 / 0.80 in
-August (+13 %). All origins: 1.7, 5.5, 6.6, 7.5, 5.1, 3.9, 2.5, 1.5 as issued (realised 5.9, 6.8,
+August (+13 %). All origins: 1.7, 5.3, 6.6, 7.4, 5.1, 3.9, 2.5, 1.5 as issued (realised 5.9, 6.7,
 6.4, 5.1, 4.1, 3.0, 2.3), carried by Guatemala and Mexico: in VERIFY or above from February through
 July and at ACT in March and April.
 

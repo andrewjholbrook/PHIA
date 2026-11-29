@@ -1,5 +1,42 @@
 # Changes
 
+## 28 November 2026: WastewaterSCAN samples counted once in the measles wastewater file
+
+R. Katz asked why the paper said that the measles wastewater compilation covered 830 plants. The HSOC file combines
+148 WastewaterSCAN plants (the Verily rows) with the 682 site identifiers of CDC's national dataset, and 131 of CDC's
+identifiers hold WastewaterSCAN samples that the file also has as Verily rows: 3,022 rows in copies per gram of
+solids, from 1 January to 1 March 2026, each with a Verily row of the same state, date and concentration (to one part
+in a million). Those samples were counted twice, and 100 of the 131 identifiers were counted as plants of their own.
+
+**Changed**
+
+- `pipelines/WC26_Retrospective/code/03b_wastewater_signal.py`: a new function, `drop_repeated_rows`, removes a CDC
+  plant's per-gram rows when every one of them has a Verily row of the same state, date and concentration, and the
+  step writes what was removed to `data/processed/wastewater_repeated.csv` (one line per CDC identifier). A CDC plant
+  whose per-gram rows have no Verily twin would be kept and logged; this file has none.
+- `pipelines/WC26_Retrospective/code/08_importation.py`: `\wwPlants` counts each site once (699: 582 CDC identifiers
+  and 148 Verily plants, less the 31 that are the same plants under both sources), and there are seven new macros
+  (`\wwPlantsCDC`, `\wwPlantsScan`, `\wwPlantsBoth`, `\wwRepeatedRows`, `\wwRepeatedPlants`,
+  `\wwRepeatedFirstDate`, `\wwRepeatedLastDate`).
+- *The order of the Los Angeles County detection dates* (`\wwLAdetectionDates`, same script): they were sorted as
+  text and printed as "21 June, 22 June, 4 January, 8 April"; they are now in order of date.
+- *Numbers.* 33,913 samples (were 36,935), 699 sites (830), 475 detections (516; still 1.4%). The repeated rows fall
+  in January and February, so they change the state allocation of the US forecast at the issue months whose 60-day
+  windows hold them, and with it the US-origin part of the index for February to April: 2.50, 2.11 and 2.32 as issued
+  (were 2.71, 2.14 and 2.38). All origins: 5.26, 6.62 and 7.41 (were 5.47, 6.65 and 7.47), so the printed peak is 7.4
+  (7.5); with the realised counts February is 6.7 (6.8). No month changes band, but February's US-origin value,
+  2.5025, now sits just above the illustrative ACT threshold of 2.5. The stress test replays the same months, so its
+  peaks move in the first decimal (the 2026 record: 6.7 realised and 7.4 forecast for all origins, were 6.8 and 7.5;
+  2.5 forecast for US origins, was 2.7; S1 and S2 likewise), and none of its months of first VERIFY or ACT changes.
+  Unchanged: the allocation at the World Cup issue, the scenario tables, the sensitivity table, the two maps, and the
+  Los Angeles County signal (291 samples at four plants, four detections).
+- *Documents.* The pipeline's `README.md` and `data/README.md` (which gave 885 plants, a number that no count of the
+  file gives), and the description of the file in `code/00_fetch_public_data.py` and `data/raw/MANIFEST.json`.
+
+**Rerun**
+
+Step 03b and every step that reads its outputs (08, 09, 10 in full, 11, 12, 13 and 14); see `REPRODUCTION.md`.
+
 ## 22 November 2026: the heat chain's summer in an estimated wet-bulb globe temperature
 
 A sensitivity analysis that K. C. Nadeau suggested in her comments on the paper: the heat chain's bands are heat-index
