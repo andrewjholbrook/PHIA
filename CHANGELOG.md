@@ -1,5 +1,37 @@
 # Changes
 
+## 28 November 2026 (evening): the local plants left out of the state allocation, four counts as macros, a figure key
+
+Three changes that came out of the rewriting of the paper's SI Appendix.
+
+**Changed**
+
+- *The state allocation of the US forecast no longer uses the host county's plants* (`03b_wastewater_signal.py`;
+  `allocation_excludes_local_county: true` in the measles chain's `config.yaml`). The four Los Angeles County plants
+  are the local signal with which the index is compared, and their 291 samples had also counted towards California's
+  detection rate (40 to 87 of California's 734 to 2,079 samples in a 60-day window, and none to two of its 13 to 38
+  detections). They are now left out of the allocation, so that the index and the local signal share no data. The
+  local signal itself (`wastewater_la_county.csv`) and the weekly detection rates are unchanged. The effect is small.
+  California's share of the US forecast moves by at most 0.010 (0.154 at the July issue, was 0.164). The US-origin
+  index moves by at most 0.007 (April: 2.31, was 2.32), and the all-origins index by the same amount (April: 7.40, was
+  7.41). February's US-origin value is 2.5014 (was 2.5025), still just above the illustrative ACT threshold of 2.5, and
+  no month changes band. Seventeen macros of `tex/numbers.tex` change in their last digit. The stress test moves in one printed digit: in S2 the realised all-origins peak is 14.3 (was 14.4) and the forecast issued for the month of first ACT is 3.6 (was 3.7); no month of first VERIFY or first ACT changes.
+- *Four counts that the paper quoted from the log are now macros.* Script 06 writes
+  `data/processed/network_summary.json` (segments by source, the median passengers per carrier-route, airports with an
+  effective distance, direct and attributed origins), and script 08 turns four of them into macros
+  (`\netMedianPaxPerRoute`, `\netOrigins`, `\netNonstopOrigins`, `\netAttributedOrigins`). Script 11 writes
+  `tex/numbers_sensitivity.tex`, with the effect of the connecting shares on the World Cup index in percent
+  (`\sensConnHalfPct`, `\sensConnThreeHalvesPct`). The paper had typed 2,855, 3,704, 206 and 1,831, and +6% and -6%;
+  the values are 2,886, 3,663, 208 and 1,857, and +4% and -4%. The README of the measles chain had the same 206 and
+  1,831.
+- *The key of a smoke figure* (`pipelines/AQI26_Retrospective/code/04_figures.py`, `figures/aqi_examples.pdf`). It
+  read "two-day forecast (softmax-weighted mixture)" whatever forecast had been selected. It now names the decision
+  forecast, the mean of the twenty-four models. The curve was already the decision forecast.
+
+**Rerun**
+
+Measles chain: steps 03b, 06, 08, 09, 10 (in full), 11, 12, 13 and 14. Smoke chain: step 04. See `REPRODUCTION.md`.
+
 ## 28 November 2026: WastewaterSCAN samples counted once in the measles wastewater file
 
 R. Katz asked why the paper said that the measles wastewater compilation covered 830 plants. The HSOC file combines

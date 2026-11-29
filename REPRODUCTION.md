@@ -111,6 +111,27 @@ table that the rerun wrote, after the rows of 10 November. The five checks of `t
 The description of the wastewater file in `data/raw/MANIFEST.json` was edited by hand to match the one in
 `code/00_fetch_public_data.py`; step 00 was not run, and the file's recorded hash is unchanged.
 
+## Check of 28 November 2026 (evening): the local plants, the network counts, a figure key
+
+Three changes (see `CHANGELOG.md`). In the measles chain, steps 03b, 06, 08, 09, 10 in full, 11, 12, 13 and 14 were
+run here in the order of `run_all.sh` and with its settings (18 minutes on two cores). In the smoke chain, step
+04 was run.
+
+Measles chain. Step 06 wrote `network_summary.json`, which is new, and its four tables came out identical byte for
+byte. Git reports these files changed: the two allocation tables of step 03b; the landscape, the country table, the
+two index time series and the summary numbers of step 08, with `tex/numbers.tex` (4 new macros, 17 changed in the
+last digit); the figures of steps 09, 12 and 13 that show the index or the allocation; the sensitivity table of step
+10 (the printed `tex/tab_sensitivity.tex` is unchanged); `tex/tab_wastewater.tex` and three of the map files; and
+the four outputs of the stress test.
+`tex/numbers_sensitivity.tex` is new. The sample table `wastewater_samples.csv.gz` has the same content as before and
+a different gzip header, and the committed file was kept. `data/PROVENANCE.md` has a new row for each table that the
+rerun wrote.
+
+Smoke chain. Of the five figures of step 04, only `aqi_examples.pdf` changed (its key). `data/PROVENANCE.md` has five
+new lines, four of them with the hashes of 10 November.
+
+The five checks of `tools/check.py` pass.
+
 ## What this does not show
 
 The rebuild ran on one kind of machine, the same kind as the original runs. The seven files that agree only to

@@ -68,3 +68,8 @@ One line per derived file: file, script, time, SHA-256 (first 12), note.
 - `tex/tab_games.tex` <- `code/05_tables.py` at 2026-11-10T20:45:47 sha256:d883167dce23 
 - `tex/tab_locations.tex` <- `code/05_tables.py` at 2026-11-10T20:45:47 sha256:d09ad98a6a1a 
 - `tex/tab_exceedances.tex` <- `code/05_tables.py` at 2026-11-10T20:45:47 sha256:a789ad2ab996 
+- `figures/aqi_map.pdf` <- `code/04_figures.py` at 2026-11-28T21:40:52 sha256:8dd7d93a3068 
+- `figures/aqi_timeline.pdf` <- `code/04_figures.py` at 2026-11-28T21:40:52 sha256:5c00812a5dca 
+- `figures/aqi_skill.pdf` <- `code/04_figures.py` at 2026-11-28T21:40:52 sha256:654e30721c4b 
+- `figures/aqi_examples.pdf` <- `code/04_figures.py` at 2026-11-28T21:40:52 sha256:90e885e0d575 
+- `figures/aqi_games_window.pdf` <- `code/04_figures.py` at 2026-11-28T21:40:52 sha256:4bc94c27eba2 

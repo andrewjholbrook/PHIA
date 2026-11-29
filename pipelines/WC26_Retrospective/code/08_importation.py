@@ -329,7 +329,11 @@ def main() -> None:
     def fmt(x, nd=0):
         return f"{x:,.{nd}f}"
     W, A = num["wc26"], num["la28"]
+    with open(PROC / "network_summary.json") as fh:      # written by step 06
+        net = json.load(fh)
     macros = {
+        "netMedianPaxPerRoute": fmt(net["passengers_per_carrier_route"]), "netOrigins": fmt(net["origins"]),
+        "netNonstopOrigins": fmt(net["direct_origins"]), "netAttributedOrigins": fmt(net["attributed_origins"]),
         "nOriginsWC": W["n_origins"], "nOriginsLA": A["n_origins"], "nCountriesWC": W["n_countries"],
         "paxWindowWC": fmt(W["pax_window"] / 1e6, 2), "paxWindowLA": fmt(A["pax_window"] / 1e6, 2),
         "paxPerDayWC": fmt(W["pax_per_day"] / 1e3), "paxPerDayLA": fmt(A["pax_per_day"] / 1e3),
