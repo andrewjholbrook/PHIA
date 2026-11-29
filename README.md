@@ -31,7 +31,7 @@ Each pipeline has the same shape: `code/` (numbered scripts, and `config.yaml` w
 `data/raw/` and `data/external/` (inputs), `data/processed/` (outputs; `data/PROVENANCE.md` lists the script, time, and
 hash of each), `figures/`, and `tex/` (every number as a LaTeX macro in `numbers.tex` and `numbers_stress.tex`, and the
 tables as `tab_*.tex`; the heat chain also writes `numbers_wbgt.tex`, its sensitivity analysis in an estimated wet-bulb
-globe temperature). Each has its own README with the data, the method, and the results.
+globe temperature, and the measles chain `numbers_sensitivity.tex`, two macros from its sensitivity table). Each has its own README with the data, the method, and the results.
 
 ## Rebuilding
 

@@ -297,6 +297,10 @@ def fig_examples():
     """Three locations and the region over the outer span (11 Jun-27 Aug); the gap between the two analysis windows is shaded."""
     fig, axs = plt.subplots(2, 2, figsize=(6.8, 4.2), gridspec_kw=dict(hspace=0.5, wspace=0.22, left=0.07, right=0.99, bottom=0.09, top=0.94))
     ex = [("L35", "Fairplex, Pomona"), ("L14", "Exposition Park, Coliseum"), ("L30", "Whittier Narrows")]
+    # the key names the decision forecast that location_days.csv holds (it once read "softmax-weighted mixture" whatever the selection)
+    _dm = json.load(open(PROCESSED / "decision_selection.json"))["decision_forecast"]
+    dec_short = {"champion": "champion", "mix_invsq": "error-weighted mixture", "mix_softmax": "softmax mixture", "mix_top3": "top-three mean",
+                 "median_all": "median of the twenty-four", "mean_all": "mean of the twenty-four", "M1": "persistence"}.get(_dm, _dm)
     sd = {d: i for i, d in enumerate(span_days)}
     x_all = np.arange(len(span_days))
     gap = [d for d in span_days if not in_win(d)]
@@ -320,7 +324,7 @@ def fig_examples():
             fw = f[(f.index >= w0) & (f.index <= w1)]
             xf = [sd[t] for t in fw.index]
             ax.fill_between(xf, fw.lo.values, fw.hi.values, color=P["uclaBlue"], alpha=0.18, lw=0)
-            ax.plot(xf, fw.yhat.values, color=P["uclaBlue"], lw=0.8, label="two-day forecast (softmax-weighted mixture) with 80% band" if w0 == WINDOWS[0][0] else None)
+            ax.plot(xf, fw.yhat.values, color=P["uclaBlue"], lw=0.8, label=f"two-day forecast ({dec_short}) with 80% band" if w0 == WINDOWS[0][0] else None)
         ax.plot(x_all, o.values, color="black", lw=0.6, marker="o", ms=1.4, label="observed daily AQI")
         fl = f[f.band_fc != "ROUTINE"]
         ax.plot([sd[t] for t in fl.index], [228] * len(fl), marker="|", ms=4, color=P["uclaDarkestBlue"], ls="none", mew=0.7, label="flagged (VERIFY or ACT)")

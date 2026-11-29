@@ -1,0 +1,8 @@
+{
+  "passengers_per_carrier_route": 2885.8823529411766,
+  "edges_t100": 14746,
+  "edges_openflights": 29916,
+  "origins": 3663,
+  "direct_origins": 208,
+  "attributed_origins": 1857
+}

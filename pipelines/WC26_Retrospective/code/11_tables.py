@@ -8,6 +8,8 @@ Outputs (tex/)
     tab_top_countries.tex  countries with the largest expected infectious arrivals, both scenarios
     tab_gravity.tex        gravity-model coefficients and the Paris 2024 check
     tab_sensitivity.tex    one-at-a-time sensitivity of the index
+    numbers_sensitivity.tex  two macros from the same table: the effect of the connecting shares
+                           on the World Cup index, in percent
     tab_gateways.tex       connection shares assumed for the largest gateways
     tab_wastewater.tex     the wastewater state allocation at the World Cup issue month next to
                            the hand-curated mid-June case shares
@@ -109,6 +111,15 @@ def sensitivity() -> None:
     body = ("\\begin{tabular}{@{}l l r r r c@{}}\n\\toprule\nScenario & variant & total & international & domestic & top-10 overlap \\\\\n\\midrule\n"
             + "\n".join(lines) + "\n\\bottomrule\n\\end{tabular}\n")
     write("tab_sensitivity.tex", body)
+    # the effect of the connecting shares on the World Cup index, in percent of the configured total, as macros
+    wc = S[S.variant == "wc26"]
+    ref = float(wc[wc.parameter == "config"].exp_total.iloc[0])
+    conn = wc[wc.parameter == "connection_share_factor"].assign(f=lambda d: d.value.astype(float)).set_index("f").exp_total
+    pct = lambda v: f"{100 * (v / ref - 1):+.0f}"
+    with open(TEX / "numbers_sensitivity.tex", "w") as fh:
+        fh.write("% written by 11_tables.py from data/processed/sensitivity.csv\n")
+        fh.write(f"\\newcommand{{\\sensConnHalfPct}}{{{pct(conn[0.5])}}}\n")
+        fh.write(f"\\newcommand{{\\sensConnThreeHalvesPct}}{{{pct(conn[1.5])}}}\n")
 
 
 def gateways() -> None:

@@ -17,6 +17,9 @@ Outputs
                                                  T-100 file (origin, period, direct, via
                                                  connection, total, per day) -- used by the
                                                  as-issued time series in script 08
+    data/processed/network_summary.json          the counts that the paper quotes (segments by source,
+                                                 passengers per carrier-route, origins, direct and
+                                                 attributed origins), which script 08 writes as macros
 
 Scaling: T-100 gives passengers for the calendar month of June 2026 (30 days).
 The World Cup window is 2026-06-11 .. 2026-07-19 (39 days); window passengers =
@@ -26,6 +29,7 @@ window (T-100 for July was not yet published when the file was pulled).
 from __future__ import annotations
 
 import datetime as dt
+import json
 
 import pandas as pd
 
@@ -74,6 +78,13 @@ def main() -> None:
     n_dir = (A.direct > 0).sum(); n_tot = (A.total >= 1).sum()
     log(f"{n_dir} direct origins; {n_tot} origins with >= 1 attributed passenger; "
         f"window passengers {A.pax_window.sum():,.0f} over {window_days('wc26')} days")
+    # the counts that the paper quotes, for step 08 to write as macros
+    summary = dict(passengers_per_carrier_route=float(E.attrs["passengers_per_carrier_route"]),
+                   edges_t100=int((E.source == "t100").sum()), edges_openflights=int((E.source == "openflights").sum()),
+                   origins=int(len(D)), direct_origins=int(n_dir), attributed_origins=int(n_tot))
+    with open(PROC / "network_summary.json", "w") as fh:
+        json.dump(summary, fh, indent=2)
+    log("wrote data/processed/network_summary.json")
     log("top attributed origins:\n" + A.head(15)[["origin", "direct", "via_connection", "total", "d_eff", "hops"]]
         .round(0).to_string(index=False))
     # ---- the same attribution month by month, for the as-issued time series ------

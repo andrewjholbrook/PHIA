@@ -217,6 +217,9 @@ wastewater:
   prior_samples: 25         # shrinkage of a state's detection rate towards the national rate
                             # (equivalent to 25 samples at the national rate)
   local_county_fips: "06037"   # Los Angeles County: the sewershed signal shown under the index
+  allocation_excludes_local_county: true   # the samples of that county's plants are left out when the US forecast
+                            # is divided among the states, so that the index and the local signal it is compared
+                            # with share no data (false: the allocation as it was up to 28 November 2026)
   socal_county_fips: ["06037", "06059", "06073", "06065", "06071", "06111"]
   first_issue: "2026-01"    # first issue month with wastewater data (earlier issues use the
                             # national rate everywhere)

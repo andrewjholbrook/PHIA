@@ -147,7 +147,7 @@ WC26_Retrospective/
 │   ├── interim/              reference tables
 │   └── processed/            analysis outputs (CSV / JSON)
 ├── figures/                  PDF + PNG of every figure (main_figure.png is the README composite)
-└── tex/                      numbers.tex, numbers_stress.tex, tab_*.tex, map_*.tex   ← generated: every number as a LaTeX macro,
+└── tex/                      numbers.tex, numbers_stress.tex, numbers_sensitivity.tex, tab_*.tex, map_*.tex   ← generated: every number as a LaTeX macro,
                               the tables, and the TikZ sources of the two maps. The paper reads these files; no number in it is typed by hand
 ```
 
@@ -209,7 +209,8 @@ airport's own passengers‑per‑carrier ratio on its US routes.
 **One‑stop attribution.** T‑100 counts a Dhaka–Doha–LAX passenger as a Doha origin. A share
 $c_g$ of each gateway's SoCal passengers (assumed per gateway, 0.30 by default, Doha 0.85, Las
 Vegas 0.10 …) is redistributed to the airports upstream of the gateway in proportion to their
-traffic into it. Totals are conserved; 206 non‑stop origins become 1,831 attributed origins.
+traffic into it. Totals are conserved; 208 non‑stop origins become 1,857 attributed origins (script 06 writes these counts to
+`data/processed/network_summary.json`, and script 08 turns them into macros).
 
 **Scenarios** (`07_scenario_la28.py`). *World Cup:* June 2026 passengers scaled to the 39
 tournament days; forecast issued with data through May 2026 for June–July. *LA28:* the June 2026
@@ -232,7 +233,10 @@ file holds 3,022 WastewaterSCAN samples twice: as Verily rows and as CDC rows in
 solids, at 131 CDC plant identifiers, from 1 January to 1 March 2026. The step removes the CDC copies
 (each has a Verily row of the same state, date and concentration) and lists them in
 `data/processed/wastewater_repeated.csv`, which leaves 33,913 samples at 699 distinct sites: 582 CDC
-identifiers and 148 Verily plants, 31 of them the same plants under both sources. For
+identifiers and 148 Verily plants, 31 of them the same plants under both sources. The samples of the
+Los Angeles County plants take no part in the allocation that follows (`allocation_excludes_local_county`
+in `config.yaml`): those plants are the local signal with which the index is compared, and the two
+then share no data. For
 each issue month the US national forecast is spread over states by
 $p_s = (d_s + \kappa p_0)/(n_s + \kappa)$ — detections $d_s$ among the $n_s$ samples of the 60 days
 to the issue date, shrunk towards the national rate $p_0$ with $\kappa = 25$ — times state
@@ -278,9 +282,9 @@ the Equal Earth world map (`12_map_tikz.py`) are the same pair for all origins; 
 | largest US origins (the map) | Salt Lake City 0.42, San Francisco 0.09, Phoenix 0.07, Provo 0.06, Sacramento 0.05 | Salt Lake City 0.39, then the same four |
 
 *As issued, per 30 days* (the left panel, US origins): 0.81 (January), 2.50 (February, the peak, as the
-January surge of 847 US cases entered the forecast), 2.11, 2.32, then 0.94 in May and 0.79, 0.63 and
+January surge of 847 US cases entered the forecast), 2.11, 2.31, then 0.93 in May and 0.79, 0.63 and
 0.68 for June–August (the low in July) as US cases climbed again (164, 170, 263 in May–July); with the
-realised WHO counts the same flows give 2.27, 1.41, 2.08, 0.77, 0.84, 0.88, 1.28 for January–July, so
+realised WHO counts the same flows give 2.27, 1.41, 2.08, 0.77, 0.84, 0.88, 1.29 for January–July, so
 the issued series over‑warned in February and April and under‑warned in January and July. LA28 under
 the same landscape: 0.66 outside / 0.75 inside the travel window in July (+14 %), 0.71 / 0.80 in
 August (+13 %). All origins: 1.7, 5.3, 6.6, 7.4, 5.1, 3.9, 2.5, 1.5 as issued (realised 5.9, 6.7,
@@ -350,7 +354,7 @@ number follow.
   any file whose hash changed. A newer WHO workbook or T‑100 release will change the numbers —
   that is expected and the manifest makes it visible.
 * **No hand‑typed numbers.** `tex/numbers.tex` and `tex/tab_*.tex` are written by scripts 08 and
-  11 (14 for the stress test); the paper's LaTeX sources only reference these macros.
+  11 (14 for the stress test), and `tex/numbers_sensitivity.tex` by script 11; the paper's LaTeX sources only reference these macros.
 * **Runtime.** ~12 min for the forecasting scheme (3 min of ETS / ARIMA / Theta fits on two cores,
   cached in `data/interim/classical_forecasts.csv.gz`; the six pooled learners refitted at each of 38
   issue months; the intervals), ~8 min for its re‑run in the sensitivity step (which reuses the cache),
@@ -370,7 +374,7 @@ number follow.
 | `figures/forecast_verification.pdf` | skill by model (24 models, 7 combinations, oracle), champion shares by family, forecast vs realised |
 | `figures/flows_scenarios.pdf` | LA28 vs World Cup flows and distances; gravity elasticities |
 | `figures/network_attribution.pdf` | effective distance by hops; one‑stop attribution |
-| `tex/numbers.tex`, `tex/numbers_stress.tex`, `tex/tab_*.tex`, `tex/map_*.tex` | every number as a LaTeX macro, the tables, and the TikZ sources of the two maps (what the paper reads) |
+| `tex/numbers.tex`, `tex/numbers_stress.tex`, `tex/numbers_sensitivity.tex`, `tex/tab_*.tex`, `tex/map_*.tex` | every number as a LaTeX macro, the tables, and the TikZ sources of the two maps (what the paper reads) |
 | `data/processed/wastewater_state_monthly.csv`, `wastewater_la_county.csv`, `wastewater_samples.csv.gz` | the wastewater allocation, the LA strip, the cleaned sample table |
 | `data/processed/importation_landscape.csv` | the numbers behind every ribbon and bubble |
 | `data/processed/importation_timeseries_2026.csv`, `..._la28.csv` | the two trends |

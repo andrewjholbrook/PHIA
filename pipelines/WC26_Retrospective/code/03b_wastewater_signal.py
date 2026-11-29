@@ -153,8 +153,11 @@ def state_populations() -> pd.DataFrame:
         columns={"Province_State": "region_name", "Population": "population"}).reset_index(drop=True)
 
 
-def state_allocation(S: pd.DataFrame, pops: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """State x issue-month table and the same allocation in the subnational_shares schema."""
+def state_allocation(S: pd.DataFrame, pops: pd.DataFrame, exclude_county: str | None = None) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """State x issue-month table and the same allocation in the subnational_shares schema.
+
+    exclude_county: a county FIPS whose samples take no part in the allocation (the host county, whose plants are the
+    local signal that the index is compared with). The issue months are still those that the whole file covers."""
     S = S.assign(date=pd.to_datetime(S.date))
     # issue months run from the first configured issue to the last month the data cover in
     # full (a month with samples only in its first days is not an issue month)
@@ -162,6 +165,8 @@ def state_allocation(S: pd.DataFrame, pops: pd.DataFrame) -> tuple[pd.DataFrame,
     last_full = dmax.to_period("M") if dmax == dmax + pd.offsets.MonthEnd(0) else dmax.to_period("M") - 1
     first, last = period_to_index(WW["first_issue"]), period_to_index(str(last_full))
     kappa, W = WW["prior_samples"], WW["trailing_days"]
+    if exclude_county:
+        S = S[~S.county_fips_first.eq(exclude_county)]
     rows, shares = [], []
     for idx in range(first, last + 1):
         issue = index_to_period(idx)
@@ -231,7 +236,12 @@ def main() -> None:
         f"Verily {S[S.source == 'Verily'].detected.mean():.2%}); coordinates: "
         f"{S.coord_source.value_counts().to_dict()}")
     pops = state_populations()
-    M, Sh = state_allocation(S, pops)
+    local = WW["local_county_fips"] if WW.get("allocation_excludes_local_county", False) else None
+    M, Sh = state_allocation(S, pops, local)
+    if local:
+        out = S[S.county_fips_first.eq(local)]
+        log(f"state allocation without the {len(out):,} samples of the {out.plant_id.nunique()} plants in county {local} "
+            f"(the local signal): {len(S) - len(out):,} samples")
     write_csv(M, PROC / "wastewater_state_monthly.csv", "state x issue month detection rates and allocation")
     write_csv(Sh, PROC / "wastewater_state_shares.csv", "wastewater allocation in the subnational_shares schema")
     la = S[S.county_fips_first.eq(WW["local_county_fips"])]
