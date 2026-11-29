@@ -35,6 +35,12 @@ substituted LOD/2 for non-detects; a CDC sample is a detection when copies_per_u
 LOD.  Verily rows carry no LOD and report 0 for 'not detected', so any positive
 concentration is a detection.  Both rules are documented in config.yaml.
 
+Repeated samples.  CDC reports concentrations per liter of wastewater.  Its dataset also
+carried results per gram of solids for some plants, dated 1 January to 1 March 2026, and
+each of these is a WastewaterSCAN result that the compilation also holds as a Verily row
+(same state, date, and concentration).  drop_repeated_rows() removes the CDC copy, so that
+a sample is counted once, and records the plants concerned in wastewater_repeated.csv.
+
 Inputs   data/raw/hsoc_measles_wastewater_2026.RDS   (HSOC; requires pyreadr)
          data/raw/jhu_uid_fips_lookup.csv           (state populations, county centroids)
 Outputs  data/processed/wastewater_samples.csv.gz    cleaned sample table with detection flag
@@ -43,6 +49,7 @@ Outputs  data/processed/wastewater_samples.csv.gz    cleaned sample table with d
          data/processed/wastewater_state_shares.csv  the allocation in subnational_shares schema
          data/processed/wastewater_la_county.csv     LA County samples
          data/processed/wastewater_weekly.csv        weekly detection rates (US, CA, SoCal, LA)
+         data/processed/wastewater_repeated.csv      CDC plants whose per-gram rows repeated Verily rows
 """
 from __future__ import annotations
 
@@ -70,14 +77,47 @@ STATE_CODE = {
 }
 
 
-def read_samples() -> pd.DataFrame:
-    """The HSOC file as a tidy sample table with one detection flag."""
+def drop_repeated_rows(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Remove the CDC rows that repeat Verily rows; return the table and a record of the plants concerned.
+
+    A CDC plant's per-gram rows are removed when one Verily plant of the same state has, for every one of them, a row
+    of the same date and the same concentration.  Per-gram CDC rows without such a twin are kept and reported.  A CDC
+    plant that keeps other rows (per liter, from another laboratory) is the same plant as a Verily plant, sampled by
+    two programs: rows_kept > 0 in the record, and script 08 counts it once (macro wwPlants)."""
+    cdc_gram = df[df.source.ne("Verily") & df.unit.eq("gram")]
+    ver = df[df.source.eq("Verily")]
+    rec, drop = [], []
+    for pid, h in cdc_gram.groupby("plant_name"):
+        state = h.plant_state.iloc[0]
+        twins = []
+        for code, v in ver[ver.plant_state.eq(state)].groupby("plant_code"):
+            m = h.merge(v[["date", "copies_per_unit"]], on="date", how="left", suffixes=("", "_verily"))
+            if np.isclose(m.copies_per_unit, m.copies_per_unit_verily, rtol=1e-6, atol=1e-9).all():
+                twins.append(str(code))
+        if not twins:
+            log(f"CDC plant {pid} ({state}): {len(h)} per-gram rows without a Verily twin, kept")
+            continue
+        drop.append(h.index)
+        kept = int((df.source.ne("Verily") & df.plant_name.eq(pid) & df.unit.ne("gram")).sum())
+        rec.append(dict(cdc_plant=pid, plant_state=state, rows_removed=len(h), rows_kept=kept,
+                        first_date=h.date.min().date().isoformat(), last_date=h.date.max().date().isoformat(),
+                        positive_rows=int((h.copies_per_unit > 0).sum()), verily_twins=" ".join(twins)))
+    cols = ["cdc_plant", "plant_state", "rows_removed", "rows_kept", "first_date", "last_date", "positive_rows", "verily_twins"]
+    R = pd.DataFrame(rec, columns=cols)
+    if drop:
+        df = df.drop(index=np.concatenate(drop))
+    return df, R
+
+
+def read_samples() -> tuple[pd.DataFrame, pd.DataFrame]:
+    """The HSOC file as a tidy sample table with one detection flag, and the record of the repeated rows removed."""
     try:
         import pyreadr
     except ImportError as e:                      # pragma: no cover
         raise SystemExit("pyreadr is required to read the HSOC .RDS file (pip install pyreadr)") from e
     df = pyreadr.read_r(str(ROOT / WW["file"]))[None]
     df["date"] = pd.to_datetime(df.sample_collection_date)
+    df, repeated = drop_repeated_rows(df)
     df["detected"] = np.where(df.source.eq("Verily"), df.copies_per_unit > 0,
                               df.copies_per_unit >= df.lod)
     df["state_iso"] = "US-" + df.plant_state.map(STATE_CODE)
@@ -101,7 +141,7 @@ def read_samples() -> pd.DataFrame:
             "date", "unit", "copies_per_unit", "copies_per_pmmov", "lod", "detected"]
     out = df[cols].sort_values(["date", "plant_id"]).reset_index(drop=True)
     out["date"] = out.date.dt.date.astype(str)
-    return out
+    return out, repeated
 
 
 def state_populations() -> pd.DataFrame:
@@ -181,8 +221,11 @@ def weekly_rates(S: pd.DataFrame) -> pd.DataFrame:
 
 
 def main() -> None:
-    S = read_samples()
+    S, repeated = read_samples()
     write_csv(S, PROC / "wastewater_samples.csv.gz", "HSOC measles wastewater samples with detection flag")
+    write_csv(repeated, PROC / "wastewater_repeated.csv", "CDC plants whose per-gram rows repeated Verily rows (removed)")
+    log(f"removed {int(repeated.rows_removed.sum()):,} CDC rows that repeated Verily rows, at {len(repeated)} CDC plants; "
+        f"{int((repeated.rows_kept > 0).sum())} of these plants keep per-liter rows and are counted once with their Verily twin")
     log(f"{len(S):,} samples, {S.plant_id.nunique()} plants, {S.plant_state.nunique()} states; "
         f"detections {S.detected.mean():.2%} (CDC {S[S.source != 'Verily'].detected.mean():.2%}, "
         f"Verily {S[S.source == 'Verily'].detected.mean():.2%}); coordinates: "

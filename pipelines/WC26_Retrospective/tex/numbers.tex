@@ -27,7 +27,7 @@
 \newcommand{\infectiousDays}{8}
 \newcommand{\expTotalLAlatest}{2.0}
 \newcommand{\expIntLAlatest}{1.2}
-\newcommand{\idxPeak}{7.5}
+\newcommand{\idxPeak}{7.4}
 \newcommand{\idxPeakMonth}{April}
 \newcommand{\idxMay}{5.1}
 \newcommand{\idxMayLo}{3.2}
@@ -61,10 +61,17 @@
 \newcommand{\nMapOrigins}{251}
 \newcommand{\decThrA}{1}
 \newcommand{\decThrB}{2}
-\newcommand{\wwSamples}{36,935}
-\newcommand{\wwPlants}{830}
+\newcommand{\wwSamples}{33,913}
+\newcommand{\wwPlants}{699}
 \newcommand{\wwStates}{50}
-\newcommand{\wwDetections}{516}
+\newcommand{\wwPlantsCDC}{582}
+\newcommand{\wwPlantsScan}{148}
+\newcommand{\wwPlantsBoth}{31}
+\newcommand{\wwRepeatedRows}{3,022}
+\newcommand{\wwRepeatedPlants}{131}
+\newcommand{\wwRepeatedFirstDate}{1 January}
+\newcommand{\wwRepeatedLastDate}{1 March 2026}
+\newcommand{\wwDetections}{475}
 \newcommand{\wwDetectPct}{1.4}
 \newcommand{\wwFirstDate}{1 January}
 \newcommand{\wwLastDate}{2 August 2026}
@@ -73,7 +80,7 @@
 \newcommand{\wwLAdetections}{4}
 \newcommand{\wwLAwinSamples}{291}
 \newcommand{\wwLAwinDetections}{4}
-\newcommand{\wwLAdetectionDates}{21 June, 22 June, 4 January, 8 April}
+\newcommand{\wwLAdetectionDates}{4 January, 8 April, 21 June, 22 June}
 \newcommand{\wwUtahShareWC}{24}
 \newcommand{\wwUtahRateWC}{14}
 \newcommand{\wwCalShareWC}{26}
@@ -83,42 +90,42 @@
 \newcommand{\wwTrailingDays}{60}
 \newcommand{\wwPriorSamples}{25}
 \newcommand{\expDomPctWC}{21}
-\newcommand{\tsIssuedList}{1.7, 5.5, 6.6, 7.5, 5.1, 3.9, 2.5 and 1.5}
-\newcommand{\tsRealizedList}{5.9, 6.8, 6.4, 5.1, 4.1, 3.0 and 2.3}
+\newcommand{\tsIssuedList}{1.7, 5.3, 6.6, 7.4, 5.1, 3.9, 2.5 and 1.5}
+\newcommand{\tsRealizedList}{5.9, 6.7, 6.4, 5.1, 4.1, 3.0 and 2.3}
 \newcommand{\tsRealizedLastMonth}{July}
 \newcommand{\idxDomJan}{0.81}
-\newcommand{\idxDomFeb}{2.71}
-\newcommand{\idxDomMar}{2.14}
-\newcommand{\idxDomApr}{2.38}
+\newcommand{\idxDomFeb}{2.50}
+\newcommand{\idxDomMar}{2.11}
+\newcommand{\idxDomApr}{2.32}
 \newcommand{\idxDomMay}{0.94}
 \newcommand{\idxDomJun}{0.79}
 \newcommand{\idxDomJul}{0.63}
 \newcommand{\idxDomAug}{0.68}
 \newcommand{\idxDomJanLo}{0.23}
-\newcommand{\idxDomFebLo}{0.80}
-\newcommand{\idxDomMarLo}{0.65}
-\newcommand{\idxDomAprLo}{0.76}
+\newcommand{\idxDomFebLo}{0.74}
+\newcommand{\idxDomMarLo}{0.64}
+\newcommand{\idxDomAprLo}{0.74}
 \newcommand{\idxDomMayLo}{0.29}
 \newcommand{\idxDomJunLo}{0.25}
 \newcommand{\idxDomJulLo}{0.21}
 \newcommand{\idxDomAugLo}{0.23}
 \newcommand{\idxDomJanHi}{2.78}
-\newcommand{\idxDomFebHi}{9.20}
-\newcommand{\idxDomMarHi}{6.99}
-\newcommand{\idxDomAprHi}{7.49}
+\newcommand{\idxDomFebHi}{8.49}
+\newcommand{\idxDomMarHi}{6.89}
+\newcommand{\idxDomAprHi}{7.30}
 \newcommand{\idxDomMayHi}{2.95}
 \newcommand{\idxDomJunHi}{2.43}
 \newcommand{\idxDomJulHi}{1.89}
 \newcommand{\idxDomAugHi}{2.01}
-\newcommand{\idxDomPeak}{2.71}
+\newcommand{\idxDomPeak}{2.50}
 \newcommand{\idxDomPeakMonth}{February}
 \newcommand{\idxDomLow}{0.63}
 \newcommand{\idxDomLowMonth}{July}
 \newcommand{\idxDomMayReal}{0.84}
 \newcommand{\idxDomJunReal}{0.88}
 \newcommand{\idxDomJulReal}{1.28}
-\newcommand{\tsDomIssuedList}{0.81, 2.71, 2.14, 2.38, 0.94, 0.79, 0.63 and 0.68}
-\newcommand{\tsDomRealizedList}{2.27, 1.53, 2.12, 0.79, 0.84, 0.88 and 1.28}
+\newcommand{\tsDomIssuedList}{0.81, 2.50, 2.11, 2.32, 0.94, 0.79, 0.63 and 0.68}
+\newcommand{\tsDomRealizedList}{2.27, 1.41, 2.08, 0.77, 0.84, 0.88 and 1.28}
 \newcommand{\laDomJulWin}{0.75}
 \newcommand{\laDomJulOut}{0.66}
 \newcommand{\laDomJulWinLo}{0.25}
@@ -146,7 +153,7 @@
 \newcommand{\topUSD}{PVU (0.06)}
 \newcommand{\topUSE}{SMF (0.05)}
 \newcommand{\idxRealPeakMonth}{February}
-\newcommand{\idxRealPeak}{6.8}
+\newcommand{\idxRealPeak}{6.7}
 \newcommand{\idxDomRealPeakMonth}{January}
 \newcommand{\idxDomRealPeak}{2.27}
 \newcommand{\idxAllVerifyUpMonths}{February through July}
@@ -294,15 +301,15 @@
 \newcommand{\idxAllJan}{1.74}
 \newcommand{\idxAllJanLo}{0.76}
 \newcommand{\idxAllJanHi}{4.53}
-\newcommand{\idxAllFeb}{5.47}
-\newcommand{\idxAllFebLo}{2.17}
-\newcommand{\idxAllFebHi}{14.90}
-\newcommand{\idxAllMar}{6.65}
-\newcommand{\idxAllMarLo}{2.99}
-\newcommand{\idxAllMarHi}{16.08}
-\newcommand{\idxAllApr}{7.47}
-\newcommand{\idxAllAprLo}{3.74}
-\newcommand{\idxAllAprHi}{16.95}
+\newcommand{\idxAllFeb}{5.26}
+\newcommand{\idxAllFebLo}{2.11}
+\newcommand{\idxAllFebHi}{14.19}
+\newcommand{\idxAllMar}{6.62}
+\newcommand{\idxAllMarLo}{2.98}
+\newcommand{\idxAllMarHi}{15.98}
+\newcommand{\idxAllApr}{7.41}
+\newcommand{\idxAllAprLo}{3.72}
+\newcommand{\idxAllAprHi}{16.76}
 \newcommand{\idxAllMay}{5.07}
 \newcommand{\idxAllMayLo}{3.19}
 \newcommand{\idxAllMayHi}{9.65}
@@ -316,7 +323,7 @@
 \newcommand{\idxAllAugLo}{0.72}
 \newcommand{\idxAllAugHi}{3.35}
 \newcommand{\idxAllRealJan}{5.9}
-\newcommand{\idxAllRealFeb}{6.8}
+\newcommand{\idxAllRealFeb}{6.7}
 \newcommand{\idxAllRealMar}{6.4}
 \newcommand{\idxAllRealApr}{5.1}
 \newcommand{\idxAllRealMay}{4.1}
@@ -325,9 +332,9 @@
 \newcommand{\idxAllRealN}{7}
 \newcommand{\idxAllRealInBand}{6}
 \newcommand{\idxAllDomShareJan}{46}
-\newcommand{\idxAllDomShareFeb}{50}
+\newcommand{\idxAllDomShareFeb}{48}
 \newcommand{\idxAllDomShareMar}{32}
-\newcommand{\idxAllDomShareApr}{32}
+\newcommand{\idxAllDomShareApr}{31}
 \newcommand{\idxAllDomShareMay}{18}
 \newcommand{\idxAllDomShareJun}{20}
 \newcommand{\idxAllDomShareJul}{25}

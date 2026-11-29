@@ -92,6 +92,25 @@ those held here: 43 are identical byte for byte, figures included, and 2 have th
 of the forecasts, which differ in the gzip header). The stress test and its five files were left out of that rebuild,
 and the other three chains were not rebuilt.
 
+## Check of 28 November 2026: the wastewater step of the measles chain
+
+Step 03b of the measles chain now removes the CDC rows that repeat Verily rows (see `CHANGELOG.md`). The step and
+every step that reads its outputs were run here, in the order of `run_all.sh` and with its settings: 03b, 08, 09, 10
+in full, 11, 12, 13 and 14 (19 minutes on two cores, most of it in the three engine runs: one in the sensitivity
+analysis and two in the stress test). Steps 00 to 07, the forecast archive among them, do not read the wastewater file and
+were not rerun.
+
+Git reports these files changed: the sample table and the three wastewater tables of step 03b; the two index time
+series and the summary numbers of step 08, with `tex/numbers.tex` (7 new macros, 32 changed); four figures of step
+09 as PDF and PNG, and `main_figure.png`; and the four outputs of the stress test (`stress_scenarios.csv`,
+`stress_summary.json`, `tex/numbers_stress.tex`, `tex/tab_stress.tex`). `wastewater_repeated.csv` is new. Everything
+else that these steps write came out identical byte for byte: the sensitivity table, the tables of the appendix
+other than the stress table, the two maps, and the remaining figures. `data/PROVENANCE.md` has a new row for each
+table that the rerun wrote, after the rows of 10 November. The five checks of `tools/check.py` pass (1,548 macros in 12 files).
+
+The description of the wastewater file in `data/raw/MANIFEST.json` was edited by hand to match the one in
+`code/00_fetch_public_data.py`; step 00 was not run, and the file's recorded hash is unchanged.
+
 ## What this does not show
 
 The rebuild ran on one kind of machine, the same kind as the original runs. The seven files that agree only to
