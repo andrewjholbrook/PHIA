@@ -1,5 +1,20 @@
 # Changes
 
+## 2 December 2026: a row label in the heat chain's table of the Games dates
+
+A. Holbrook asked for the paper's terms to be checked. Its text now keeps "hazard" only in the phrase "environmental
+hazards", and one row of a table that the paper prints said "both hazards".
+
+**Changed**
+
+- *The row "Venue-days with both hazards" of `tex/tab_games.tex` is now "Venue-days with both"*
+  (`pipelines/HEAT26_Retrospective/code/05_tables.py`). It follows the rows for heat and for smoke, so "both" needs
+  no noun. No number changes.
+
+**Rerun**
+
+Heat chain: step 05. See `REPRODUCTION.md`.
+
 ## 28 November 2026 (evening): the local plants left out of the state allocation, four counts as macros, a figure key
 
 Three changes that came out of the rewriting of the paper's SI Appendix.

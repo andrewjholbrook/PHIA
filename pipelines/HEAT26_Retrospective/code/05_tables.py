@@ -111,7 +111,7 @@ g = summ["games"]
 L = ["\\begin{tabular}{@{}lrr@{}}", "\\toprule", " & Olympic dates (14--30 July) & Paralympic dates (15--27 August) \\\\", "\\midrule"]
 for lab, key in [("Venues (outdoor or covered)", "venues"), ("Venue-days", "venue_days"), ("Venue-days with heat index $\\geq$ 90 at the nearest station", "heat_obs"), ("\\quad of which $\\geq$ 103", "heat_act"),
                  ("Venues with at least one such day", "venues_with_heat"), ("Days with at least one such venue", "days_with_heat"), ("Venue-days flagged by the two-day heat forecast", "heat_fc"),
-                 ("Venue-days under an NWS heat product", "heat_product"), ("Venue-days with smoke $\\geq$ sensitive groups", "smoke_obs"), ("Venue-days with both hazards", "compound"), ("Maximum heat index at a venue's station", "max_hi")]:
+                 ("Venue-days under an NWS heat product", "heat_product"), ("Venue-days with smoke $\\geq$ sensitive groups", "smoke_obs"), ("Venue-days with both", "compound"), ("Maximum heat index at a venue's station", "max_hi")]:
     fo = lambda v: f"{v:.0f}" if isinstance(v, float) else str(v)
     L.append(f"{lab} & {fo(g['olympic'][key])} & {fo(g['paralympic'][key])} \\\\")
 L += ["\\bottomrule", "\\end{tabular}"]

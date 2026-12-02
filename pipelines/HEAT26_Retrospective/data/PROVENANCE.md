@@ -94,3 +94,10 @@ One line per derived file: file, script, time, SHA-256 (first 12), note.
 - `tex/numbers_wbgt.tex` <- `code/07_wbgt_sensitivity.py` at 2026-11-22T18:57:25 sha256:4853dc27c135 
 - `tex/tab_wbgt.tex` <- `code/07_wbgt_sensitivity.py` at 2026-11-22T18:57:25 sha256:50b8c003d23d 
 - `figures/heat_wbgt.pdf` <- `code/07_wbgt_sensitivity.py` at 2026-11-22T18:57:25 sha256:ec4f7fe77b73 
+- `tex/tab_stations.tex` <- `code/05_tables.py` at 2026-12-02T10:45:36 sha256:88b142c6e22c 
+- `tex/tab_skill.tex` <- `code/05_tables.py` at 2026-12-02T10:45:36 sha256:657847f3ee7a 
+- `tex/tab_windows.tex` <- `code/05_tables.py` at 2026-12-02T10:45:36 sha256:1c73eb9566c5 
+- `tex/tab_products.tex` <- `code/05_tables.py` at 2026-12-02T10:45:36 sha256:ae50e0225c8f 
+- `tex/tab_events.tex` <- `code/05_tables.py` at 2026-12-02T10:45:36 sha256:6bae536c7770 
+- `tex/tab_joint.tex` <- `code/05_tables.py` at 2026-12-02T10:45:36 sha256:b80a2de398c3 
+- `tex/tab_games.tex` <- `code/05_tables.py` at 2026-12-02T10:45:36 sha256:e5717a28ced0 
