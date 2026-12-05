@@ -157,8 +157,12 @@ one with the compilation in place, one without it and without the two tables.
   `figures/wastewater_signal.*`, and every other file comes out identical to the run with the compilation
   (`data/PROVENANCE.md` aside).
 
-The engine (step 05), the sensitivity analysis (step 10), and the stress test (step 14) read no file with single
-samples and were not rerun.
+- *A full rebuild without it.* The whole measles chain was then rebuilt from the raw inputs in a clean copy of this
+  state, as `tools/rebuild_check.sh` prepares it: no outputs, no compilation, the six summaries and
+  `figures/wastewater_signal.*` carried over. It took 22 minutes on two cores. Against the files held here: 74
+  identical bytes, 2 identical content (a gzip header), 5 equal to rounding (`forecast_scenarios.csv`,
+  `forecast_skill.csv`, `importation_by_country.csv`, `importation_landscape.csv`, and `summary_numbers.json`, to a
+  relative 1e-9 or better, as in the rebuild of 10 November), none different, none missing on either side.
 
 ## What this does not show
 
