@@ -41,22 +41,35 @@ each of these is a WastewaterSCAN result that the compilation also holds as a Ve
 (same state, date, and concentration).  drop_repeated_rows() removes the CDC copy, so that
 a sample is counted once, and records the plants concerned in wastewater_repeated.csv.
 
-Inputs   data/raw/hsoc_measles_wastewater_2026.RDS   (HSOC; requires pyreadr)
+Without the compilation.  The HSOC file is not in the repository (it is available on request,
+see data/README.md), and neither is anything with one row per sample.  The repository holds the
+summaries that this script made from the file at the last full run, and the later steps read
+only those: counts by state and issue month, by region and week, by day for Los Angeles County,
+by plant for the repeated rows, and a few totals.  When the file is absent this script says so,
+checks that the summaries are there, and writes nothing.  With the file in place it rebuilds
+them, and it also writes the sample table, which stays local (.gitignore) and which only panel
+(c) of the wastewater figure needs (script 09).
+
+Inputs   data/raw/hsoc_measles_wastewater_2026.RDS   (HSOC, on request; requires pyreadr)
          data/raw/jhu_uid_fips_lookup.csv           (state populations, county centroids)
-Outputs  data/processed/wastewater_samples.csv.gz    cleaned sample table with detection flag
-         data/processed/wastewater_state_monthly.csv state x issue month: samples, detections,
+Outputs  data/processed/wastewater_state_monthly.csv state x issue month: samples, detections,
                                                      rates, weights, shares
          data/processed/wastewater_state_shares.csv  the allocation in subnational_shares schema
-         data/processed/wastewater_la_county.csv     LA County samples
          data/processed/wastewater_weekly.csv        weekly detection rates (US, CA, SoCal, LA)
+         data/processed/wastewater_la_daily.csv      LA County: samples and detections by day
          data/processed/wastewater_repeated.csv      CDC plants whose per-gram rows repeated Verily rows
+         data/processed/wastewater_summary.json      totals over all samples (counts, dates)
+         data/processed/wastewater_samples.csv.gz    cleaned sample table with detection flag
+                                                     (local only: not in the repository)
 """
 from __future__ import annotations
+
+import json
 
 import numpy as np
 import pandas as pd
 
-from common import ROOT, index_to_period, load_config, log, period_to_index, write_csv
+from common import ROOT, index_to_period, keep_file, load_config, log, period_to_index, write_csv
 
 CFG = load_config()
 RAW, PROC = CFG["paths"]["raw"], CFG["paths"]["processed"]
@@ -225,9 +238,41 @@ def weekly_rates(S: pd.DataFrame) -> pd.DataFrame:
     return R[["region", "week", "n_plants", "n_samples", "n_detections", "rate"]]
 
 
+# The summaries of the compilation that the repository holds and the later steps read.
+SUMMARIES = ["wastewater_state_monthly.csv", "wastewater_state_shares.csv", "wastewater_weekly.csv",
+             "wastewater_la_daily.csv", "wastewater_repeated.csv", "wastewater_summary.json"]
+
+
+def local_daily(la: pd.DataFrame) -> pd.DataFrame:
+    """The local county's samples and detections by day (a day without a sample has no row)."""
+    D = la.groupby("date").agg(n_samples=("detected", "size"), n_detections=("detected", "sum")).reset_index()
+    D["n_detections"] = D.n_detections.astype(int)
+    return D.sort_values("date").reset_index(drop=True)
+
+
+def totals(S: pd.DataFrame, la: pd.DataFrame) -> dict:
+    """The totals over all samples that the text quotes (script 08 writes them as macros)."""
+    verily = S.source.eq("Verily")
+    return {"samples": int(len(S)), "detections": int(S.detected.sum()),
+            "plant_ids": int(S.plant_id.nunique()), "plant_ids_cdc": int(S[~verily].plant_id.nunique()),
+            "plant_ids_verily": int(S[verily].plant_id.nunique()), "states": int(S.plant_state.nunique()),
+            "first_date": str(S.date.min()), "last_date": str(S.date.max()),
+            "local_county_fips": WW["local_county_fips"], "local_county_plant_ids": int(la.plant_id.nunique())}
+
+
 def main() -> None:
+    if not (ROOT / WW["file"]).exists():
+        missing = [f for f in SUMMARIES if not (PROC / f).exists()]
+        if missing:
+            raise SystemExit(f"{WW['file']} is not here (the HSOC compilation is available on request, see data/README.md), "
+                             f"and neither are the summaries made from it at the last full run: {', '.join(missing)}")
+        log(f"{WW['file']} is not here (the HSOC compilation is available on request, see data/README.md): "
+            "the summaries made from it at the last full run are kept, and nothing is written")
+        for f in SUMMARIES:
+            keep_file(PROC / f, "summary of the HSOC compilation, from the last full run")
+        return
     S, repeated = read_samples()
-    write_csv(S, PROC / "wastewater_samples.csv.gz", "HSOC measles wastewater samples with detection flag")
+    write_csv(S, PROC / "wastewater_samples.csv.gz", "HSOC measles wastewater samples with detection flag (local only)")
     write_csv(repeated, PROC / "wastewater_repeated.csv", "CDC plants whose per-gram rows repeated Verily rows (removed)")
     log(f"removed {int(repeated.rows_removed.sum()):,} CDC rows that repeated Verily rows, at {len(repeated)} CDC plants; "
         f"{int((repeated.rows_kept > 0).sum())} of these plants keep per-liter rows and are counted once with their Verily twin")
@@ -245,9 +290,13 @@ def main() -> None:
     write_csv(M, PROC / "wastewater_state_monthly.csv", "state x issue month detection rates and allocation")
     write_csv(Sh, PROC / "wastewater_state_shares.csv", "wastewater allocation in the subnational_shares schema")
     la = S[S.county_fips_first.eq(WW["local_county_fips"])]
-    write_csv(la, PROC / "wastewater_la_county.csv", "Los Angeles County sewershed samples")
+    write_csv(local_daily(la), PROC / "wastewater_la_daily.csv", "Los Angeles County sewersheds: samples and detections by day")
     log(f"LA County: {len(la)} samples from {la.plant_id.nunique()} plants, detections on "
         f"{sorted(la[la.detected].date.unique())}")
+    with open(PROC / "wastewater_summary.json", "w") as fh:
+        json.dump(totals(S, la), fh, indent=2)
+        fh.write("\n")
+    log("wrote data/processed/wastewater_summary.json")
     Wk = weekly_rates(S)
     write_csv(Wk, PROC / "wastewater_weekly.csv", "weekly detection rates")
     pd.set_option("display.width", 220)

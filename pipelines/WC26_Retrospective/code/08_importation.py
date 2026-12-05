@@ -45,7 +45,9 @@ Time series (the left panel of the main figure)
         under the latest forecast (data through July 2026).
 
 Inputs   flows_wc26.csv, flows_la28.csv, forecast_scenarios.csv, subnational_shares.csv,
-         wastewater_state_shares.csv, country_covariates.csv, airports.csv, config (territory_parent)
+         wastewater_state_shares.csv, country_covariates.csv, airports.csv, config (territory_parent);
+         for the wastewater macros, the other summaries of script 03b: wastewater_state_monthly.csv,
+         wastewater_la_daily.csv, wastewater_repeated.csv, wastewater_summary.json
 Outputs  data/processed/importation_landscape.csv   one row per scenario x origin airport
          data/processed/importation_timeseries_2026.csv, importation_timeseries_la28.csv
          data/processed/importation_by_country.csv  aggregated to countries
@@ -379,9 +381,11 @@ def main() -> None:
     })
     # wastewater macros (script 03b outputs)
     if DOM_ALLOC == "wastewater":
-        Sw = pd.read_csv(PROC / "wastewater_samples.csv.gz", usecols=["plant_id", "plant_state", "date", "detected", "source"])
+        # the summaries that script 03b makes from the HSOC compilation; no step after 03b reads single samples here
+        with open(PROC / "wastewater_summary.json") as fh:
+            Sw = json.load(fh)                                                  # totals over all samples
         Mw = pd.read_csv(PROC / "wastewater_state_monthly.csv")
-        la_ww = pd.read_csv(PROC / "wastewater_la_county.csv", parse_dates=["date"])
+        la_ww = pd.read_csv(PROC / "wastewater_la_daily.csv", parse_dates=["date"])      # Los Angeles County, by day
         rep = pd.read_csv(PROC / "wastewater_repeated.csv")
         n_both = int((rep.rows_kept > 0).sum())      # CDC plants that are also Verily plants: counted once
         pm = CFG["timeseries"]["plot_months"]
@@ -389,17 +393,19 @@ def main() -> None:
         la_win = la_ww[(la_ww.date >= x0) & (la_ww.date <= x1)]
         wc_issue = CFG["forecast"]["wc26_issue"]
         Aw = Mw[Mw.issue == wc_issue].set_index("state_iso")
-        det_dates = [d.strftime("%-d %B") for d in sorted(la_ww[la_ww.detected].date)]    # in order of date, not of text
+        la_ww = la_ww.sort_values("date")
+        det_dates = [d.strftime("%-d %B") for d, k in zip(la_ww.date, la_ww.n_detections) for _ in range(int(k))]   # one date per detection, in order of date, not of text
         macros.update({
-            "wwSamples": fmt(len(Sw)), "wwPlants": fmt(Sw.plant_id.nunique() - n_both), "wwStates": fmt(Sw.plant_state.nunique()),
-            "wwPlantsCDC": fmt(Sw[Sw.source != "Verily"].plant_id.nunique()), "wwPlantsScan": fmt(Sw[Sw.source == "Verily"].plant_id.nunique()),
+            "wwSamples": fmt(Sw["samples"]), "wwPlants": fmt(Sw["plant_ids"] - n_both), "wwStates": fmt(Sw["states"]),
+            "wwPlantsCDC": fmt(Sw["plant_ids_cdc"]), "wwPlantsScan": fmt(Sw["plant_ids_verily"]),
             "wwPlantsBoth": fmt(n_both), "wwRepeatedRows": fmt(int(rep.rows_removed.sum())), "wwRepeatedPlants": fmt(len(rep)),
             "wwRepeatedFirstDate": pd.to_datetime(rep.first_date).min().strftime("%-d %B"),
             "wwRepeatedLastDate": pd.to_datetime(rep.last_date).max().strftime("%-d %B %Y"),
-            "wwDetections": fmt(Sw.detected.sum()), "wwDetectPct": fmt(100 * Sw.detected.mean(), 1),
-            "wwFirstDate": pd.to_datetime(Sw.date).min().strftime("%-d %B"), "wwLastDate": pd.to_datetime(Sw.date).max().strftime("%-d %B %Y"),
-            "wwLAsamples": fmt(len(la_ww)), "wwLAplants": fmt(la_ww.plant_id.nunique()), "wwLAdetections": fmt(la_ww.detected.sum()),
-            "wwLAwinSamples": fmt(len(la_win)), "wwLAwinDetections": fmt(la_win.detected.sum()),
+            "wwDetections": fmt(Sw["detections"]), "wwDetectPct": fmt(100 * (Sw["detections"] / Sw["samples"]), 1),
+            "wwFirstDate": pd.Timestamp(Sw["first_date"]).strftime("%-d %B"), "wwLastDate": pd.Timestamp(Sw["last_date"]).strftime("%-d %B %Y"),
+            "wwLAsamples": fmt(int(la_ww.n_samples.sum())), "wwLAplants": fmt(Sw["local_county_plant_ids"]),
+            "wwLAdetections": fmt(int(la_ww.n_detections.sum())),
+            "wwLAwinSamples": fmt(int(la_win.n_samples.sum())), "wwLAwinDetections": fmt(int(la_win.n_detections.sum())),
             "wwLAdetectionDates": ", ".join(det_dates),
             "wwUtahShareWC": fmt(100 * Aw.loc["US-UT", "share_of_national"], 0), "wwUtahRateWC": fmt(100 * Aw.loc["US-UT", "rate_shrunk"], 0),
             "wwCalShareWC": fmt(100 * Aw.loc["US-CA", "share_of_national"], 0), "wwCalRateWC": fmt(100 * Aw.loc["US-CA", "rate_shrunk"], 1),

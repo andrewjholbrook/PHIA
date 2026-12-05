@@ -229,3 +229,8 @@ pipelines/*/tex/*.out
 .DS_Store
 # scratch copy made by tools/rebuild_check.sh when it is pointed inside the repository
 PHIA_rebuild_check/
+# the HSOC measles wastewater compilation (available on request, pipelines/WC26_Retrospective/data/README.md) and the
+# tables with one row per sample that step 03b of the measles chain writes or wrote from it: local only, never committed
+pipelines/WC26_Retrospective/data/raw/hsoc_measles_wastewater_2026.RDS
+pipelines/WC26_Retrospective/data/processed/wastewater_samples.csv.gz
+pipelines/WC26_Retrospective/data/processed/wastewater_la_county.csv

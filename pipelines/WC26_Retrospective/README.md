@@ -97,10 +97,14 @@ python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 cd pipelines/WC26_Retrospective
 
-# the raw inputs are committed. Three of them cannot be fetched by script (settings and provenance in data/README.md):
+# the raw inputs are committed, except the last of these three, which cannot be fetched by script (settings and
+# provenance in data/README.md):
 #   data/raw/bts_t100_segment_all_carrier.zip      BTS T-100 Segment, All Carriers (interactive query)
 #   data/raw/who_measles_monthly_epi_curve.xlsx    WHO provisional monthly measles data (download)
-#   data/raw/hsoc_measles_wastewater_2026.RDS      HSOC measles wastewater compilation (shared file)
+#   data/raw/hsoc_measles_wastewater_2026.RDS      HSOC measles wastewater compilation: not in the repository,
+#                                                  available on request. Without it, step 03b keeps the summaries
+#                                                  it made from the file at the last full run, and step 09 does
+#                                                  not redraw figures/wastewater_signal.*
 # the first script verifies every input against data/raw/MANIFEST.json and fetches again any of the others that is missing.
 
 bash run_all.sh               # under an hour on two cores: data -> forecasts -> network -> scenarios -> index -> figures -> tables -> stress test
@@ -161,7 +165,7 @@ WC26_Retrospective/
 | **OurAirports** (public domain) | 9,000 IATA airports | ISO 3166‑2 region → US / Mexican state of each airport |
 | **World Bank WDI** (CC‑BY) | population 2024, GDP 2023 | incidence denominators; gravity model |
 | **Natural Earth** 1:110m land and admin‑1 states (public domain) | 127 land polygons; 50 states + DC | coastlines of the Equal Earth world map; state outlines of the US map |
-| **HSOC measles wastewater compilation** (CDC *Wastewater Data for Measles* + Verily public plant pages; shared by HSOC) | 36,935 rows as received, 50 states, 1 Jan – 2 Aug 2026; 33,913 samples at 699 sites once the 3,022 CDC rows that repeat Verily samples are removed | domestic landscape: state allocation of the US forecast by current detections, re‑computed at every issue month; the Los Angeles County sewershed strip |
+| **HSOC measles wastewater compilation** (CDC *Wastewater Data for Measles* + Verily public plant pages; shared by HSOC; not in the repository, available on request: the repository has the summaries made from it) | 36,935 rows as received, 50 states, 1 Jan – 2 Aug 2026; 33,913 samples at 699 sites once the 3,022 CDC rows that repeat Verily samples are removed | domestic landscape: state allocation of the US forecast by current detections, re‑computed at every issue month; the Los Angeles County sewershed strip |
 | **JHU CSSE FIPS lookup** (CC‑BY) | states, territories, counties | state populations for the allocation; county centroids for CDC plants (published by county only) |
 | `data/external/subnational_measles_shares.csv` | US states (2 snapshots), Jalisco, Mexico City | Mexico's state split; the US case‑count split kept as a sensitivity |
 | `data/external/la_measles_events_2026.csv` | 5 airport exposure notices, 2 wastewater detections | event markers on the 2026 trend, from the HSOC situation reports |
@@ -375,7 +379,7 @@ number follow.
 | `figures/flows_scenarios.pdf` | LA28 vs World Cup flows and distances; gravity elasticities |
 | `figures/network_attribution.pdf` | effective distance by hops; one‑stop attribution |
 | `tex/numbers.tex`, `tex/numbers_stress.tex`, `tex/numbers_sensitivity.tex`, `tex/tab_*.tex`, `tex/map_*.tex` | every number as a LaTeX macro, the tables, and the TikZ sources of the two maps (what the paper reads) |
-| `data/processed/wastewater_state_monthly.csv`, `wastewater_la_county.csv`, `wastewater_samples.csv.gz` | the wastewater allocation, the LA strip, the cleaned sample table |
+| `data/processed/wastewater_state_monthly.csv`, `wastewater_la_daily.csv`, `wastewater_summary.json` | the wastewater allocation, the LA strip (samples and detections by day), totals over all samples |
 | `data/processed/importation_landscape.csv` | the numbers behind every ribbon and bubble |
 | `data/processed/importation_timeseries_2026.csv`, `..._la28.csv` | the two trends |
 | `data/processed/forecasts_all.csv.gz` | every as‑issued forecast of every model (410 k rows) |
@@ -384,7 +388,7 @@ number follow.
 
 This chain is the measles demonstration of *Public Health Intelligence for Action: Lessons from the 2026 World Cup
 and a roadmap for the 2028 Games* (in preparation); cite the paper. The wastewater compilation is HSOC's; CDC and
-Verily are its sources.
+Verily are its sources. It is not in this repository and is available on request.
 
 Methods draw on Brockmann & Helbing (2013) for effective distance, Gibbs & Candès (2021) for
 adaptive conformal intervals, Morley et al. (2014) for tourism gravity models, and Šavrič, Patterson &

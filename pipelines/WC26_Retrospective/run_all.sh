@@ -12,8 +12,11 @@
 #
 # Requirements: the Python packages pinned in ../../requirements.txt; pdflatex (the standalone class and TikZ) and
 # pdftoppm for the two maps (steps 12 and 13).
-# The inputs under data/raw/ are committed (three cannot be fetched by script, see data/README.md); step 00 verifies their
-# hashes against data/raw/MANIFEST.json and re-downloads only what is missing.
+# The inputs under data/raw/ are committed, with one exception: the HSOC measles wastewater compilation is not in the
+# repository and is available on request (data/README.md). Without it step 03b keeps the summaries that it made from the
+# file at the last full run, and step 09 does not redraw figures/wastewater_signal.*; everything else is rebuilt. Two of the
+# committed inputs cannot be fetched by script. Step 00 verifies the hashes against data/raw/MANIFEST.json and
+# re-downloads only what is missing.
 # ---------------------------------------------------------------------------
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -40,7 +43,7 @@ if [ "$DOWN" -eq 0 ]; then
   step "01 airport reference table";              python3 code/01_build_airport_table.py
   step "02 T-100 segment flows";                  python3 code/02_build_flows.py
   step "03 WHO measles series";                   python3 code/03_build_measles_series.py
-  step "03b wastewater signal (HSOC)";            python3 code/03b_wastewater_signal.py
+  step "03b wastewater signal (HSOC compilation, or its summaries of the last full run)"; python3 code/03b_wastewater_signal.py
   step "05 forecasting scheme (about 12 min)";     python3 code/05_run_forecasts.py
   step "06 World Cup network and attribution";    python3 code/06_network_wc26.py
   step "07 LA28 scenario";                        python3 code/07_scenario_la28.py

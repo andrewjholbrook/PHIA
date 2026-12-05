@@ -1,5 +1,35 @@
 # Changes
 
+## 5 December 2026: the HSOC wastewater compilation is no longer in the repository
+
+A. Holbrook, 5 December: "Remove only HSOC data from repo." The paper describes the compilation as available on
+request. The files that came from C. Sinai (the AirNow grids, the venue extraction, and the norovirus extraction)
+stay.
+
+**Removed**
+
+- `pipelines/WC26_Retrospective/data/raw/hsoc_measles_wastewater_2026.RDS`, the compilation as received.
+- `data/processed/wastewater_samples.csv.gz` and `data/processed/wastewater_la_county.csv` of the measles chain, the
+  two tables with one row per sample that step 03b wrote from it (all 33,913 samples; the 291 of Los Angeles
+  County). The three paths are in `.gitignore`.
+
+**Changed**, so that the measles chain runs without the file and no step after 03b reads single samples
+
+- *Step 03b writes two more summaries*: `wastewater_la_daily.csv` (Los Angeles County: samples and detections by
+  day) and `wastewater_summary.json` (totals over all samples). It no longer writes `wastewater_la_county.csv`. When
+  the compilation is absent it says so, checks that its six summaries are there, and writes nothing.
+- *Step 08 writes the wastewater macros from the summaries* and no longer opens the sample table.
+- *Step 09 draws the strip of Los Angeles County samples from the counts by day*, and does not redraw
+  `figures/wastewater_signal.*` without the sample table, because panel (c) of that figure shows the single samples
+  of the Southern California sewersheds. The files of the last full run are kept.
+- *Step 00 treats the compilation as an input on request*: its absence is reported and is not an error, and
+  `data/raw/MANIFEST.json` keeps the hash and size of the file as received, so that a copy can be checked.
+- `tools/rebuild_check.sh` carries the six summaries and `figures/wastewater_signal.*` over when the compilation is
+  absent, since they cannot be rebuilt without it.
+
+No number, table, or figure changes: `tex/numbers.tex` and every figure are the same files, byte for byte. See
+`REPRODUCTION.md`.
+
 ## 2 December 2026: a row label in the heat chain's table of the Games dates
 
 A. Holbrook asked for the paper's terms to be checked. Its text now keeps "hazard" only in the phrase "environmental

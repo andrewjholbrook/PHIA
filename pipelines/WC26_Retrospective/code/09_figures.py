@@ -9,7 +9,8 @@ figures/trends_decision.{pdf,png}         left panel of the main figure
         under the 2026 measles landscape of the same month), the World Cup and LA28 windows,
         and the decision underlays of config timeseries.decision_bands;
     bottom: every Los Angeles County wastewater sample of the same months (HSOC compilation)
-        with the days on which measles was detected.
+        with the days on which measles was detected (from the counts by day,
+        wastewater_la_daily.csv).
     The right panel (TikZ map of the United States) is written by code/13_map_usa_tikz.py;
     the world map of the appendix by code/12_map_tikz.py.
 figures/importation_landscape.{pdf,png}   appendix (formerly the main figure)
@@ -37,6 +38,9 @@ figures/wastewater_signal.{pdf,png}       appendix
         Southern California); (b) the wastewater state allocation of the US forecast by
         issue month for the largest states, with the mid-June case-count shares;
     (c) every Southern California sewershed sample and its detections.
+    Panel (c) needs the sample table, which script 03b writes from the HSOC compilation and
+    which is not in the repository. Without it this figure is not drawn again and the files
+    of the last full run are kept.
 figures/trends_decision_all_origins.{pdf,png}  (or _domestic_only, whichever is not the main panel)
     the left panel for the other scope: config timeseries.main_panel selects whether the
     main figure shows the US-origin part of the index or every origin.
@@ -306,6 +310,15 @@ def wastewater_figure():
     Southern California; (b) the wastewater state allocation of the US forecast by issue
     month for the largest states; (c) every Southern California sewershed sample with its
     detections."""
+    samples = PROC / "wastewater_samples.csv.gz"
+    if not samples.exists():
+        if not all((FIG / f"wastewater_signal.{e}").exists() for e in ("pdf", "png")):
+            raise SystemExit("figures/wastewater_signal.pdf and .png cannot be drawn without data/processed/wastewater_samples.csv.gz "
+                             "(script 03b writes it from the HSOC compilation, which is available on request), and the files of "
+                             "the last full run are not here")
+        log("figures/wastewater_signal: not drawn again. Panel (c) needs the sample table that script 03b writes from the HSOC "
+            "compilation (available on request, see data/README.md); the files of the last full run are kept")
+        return
     setup()
     fig, axes = plt.subplots(1, 3, figsize=(12, 3.9), gridspec_kw=dict(width_ratios=[1.1, 1.0, 1.25], wspace=0.35))
     Wk = pd.read_csv(PROC / "wastewater_weekly.csv", parse_dates=["week"])
@@ -338,7 +351,7 @@ def wastewater_figure():
     ax.set_title("(b) State allocation by issue month", loc="left", fontweight="bold")
     ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=3, fontsize=6.3, columnspacing=1.0, handlelength=1.6)
     ax = axes[2]
-    S = pd.read_csv(PROC / "wastewater_samples.csv.gz", parse_dates=["date"], dtype={"county_fips_first": str})
+    S = pd.read_csv(samples, parse_dates=["date"], dtype={"county_fips_first": str})
     sc = S[S.county_fips_first.isin(CFG["wastewater"]["socal_county_fips"])].copy()
     names = {"06037": "Los Angeles", "06059": "Orange", "06073": "San Diego", "06065": "Riverside", "06071": "San Bernardino", "06111": "Ventura"}
     sc["label"] = sc.county_fips_first.map(names) + ": " + sc.plant_name.str.replace(", CA", "").str.slice(0, 22)
@@ -381,15 +394,16 @@ def event_window(ax, w, ymax, label):
 
 def wastewater_strip(ax, x0, x1):
     """Los Angeles County sewershed samples (HSOC compilation): one tick per sample, a filled
-    marker where measles RNA was detected."""
-    la = pd.read_csv(PROC / "wastewater_la_county.csv", parse_dates=["date"])
+    marker where measles RNA was detected. Drawn from the counts by day (script 03b)."""
+    la = pd.read_csv(PROC / "wastewater_la_daily.csv", parse_dates=["date"]).sort_values("date")
     la = la[(la.date >= x0) & (la.date < x1)]
-    neg, pos = la[~la.detected], la[la.detected]
-    ax.vlines(neg.date, 0.06, 0.40, color=LGREY, lw=0.6, zorder=2)
-    ax.vlines(pos.date, 0.06, 0.40, color=DBLUE, lw=0.9, zorder=3)
-    ax.scatter(pos.date, np.full(len(pos), 0.56), s=13, color=DBLUE, edgecolor="white", linewidth=0.5, zorder=4)
+    neg = pd.Series(np.repeat(la.date.values, (la.n_samples - la.n_detections).values))     # one entry per sample without a detection
+    pos = pd.Series(np.repeat(la.date.values, la.n_detections.values))                     # one entry per detection
+    ax.vlines(neg, 0.06, 0.40, color=LGREY, lw=0.6, zorder=2)
+    ax.vlines(pos, 0.06, 0.40, color=DBLUE, lw=0.9, zorder=3)
+    ax.scatter(pos, np.full(len(pos), 0.56), s=13, color=DBLUE, edgecolor="white", linewidth=0.5, zorder=4)
     # label runs of detections (gaps of at most three days) once
-    dates = sorted(pos.date.unique())
+    dates = sorted(pos.unique())
     runs = []
     for d in dates:
         if runs and (d - runs[-1][-1]).days <= 3:
