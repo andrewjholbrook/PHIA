@@ -132,6 +132,15 @@ new lines, four of them with the hashes of 10 November.
 
 The five checks of `tools/check.py` pass.
 
+## Check of 2 December 2026: a row label in the heat chain
+
+One change (see `CHANGELOG.md`). Step 05 of the heat chain was run here with the settings of `run_all.sh`. Of its
+seven tables, only `tex/tab_games.tex` changed, in one row label; the six others came out identical byte for byte.
+`data/PROVENANCE.md` has seven new lines, six of them with the hashes of 22 November. No other step was run: step 05
+formats what the earlier steps wrote and computes nothing.
+
+The five checks of `tools/check.py` pass.
+
 ## What this does not show
 
 The rebuild ran on one kind of machine, the same kind as the original runs. The seven files that agree only to
