@@ -88,24 +88,29 @@ gives identical files.
 
 ## Inputs
 
-All raw inputs are in the repository, with sources, licences, and hashes in each pipeline's README and data notes
-(`data/README.md`; `data/raw/MANIFEST.json` for the measles chain). The fetch scripts (`00_fetch*.py`) download the
-public inputs again when asked; a normal run reads the committed files and touches no network.
+The raw inputs are in the repository, with one exception (next paragraph), and their sources, licences, and hashes
+are in each pipeline's README and data notes (`data/README.md`; `data/raw/MANIFEST.json` for the measles chain). The
+fetch scripts (`00_fetch*.py`) download the public inputs again when asked; a normal run reads the committed files
+and touches no network.
 
-Three sets of files came from collaborators and not from a public download, and their release has to be agreed
-before this repository is made public:
+**Not in the repository: the HSOC measles wastewater compilation**
+(`pipelines/WC26_Retrospective/data/raw/hsoc_measles_wastewater_2026.RDS`). It is the compilation of the Georgetown /
+MedStar Health Security Operations Center, and the paper describes it as available on request. No table with one row
+per sample is here either. What is here are the summaries that step 03b of the measles chain made from the file at
+the last full run: counts by state and issue month, by region and week, by day for Los Angeles County, by plant for
+the repeated rows, and a few totals. Every later step reads only those. Without the file the measles chain says so,
+keeps the summaries, and rebuilds everything else; the one thing it does not draw again is
+`figures/wastewater_signal.*`, whose third panel shows single samples. With the file in place (its hash is in
+`data/raw/MANIFEST.json`), the chain rebuilds the summaries and that figure too.
 
-- the HSOC measles wastewater compilation (`pipelines/WC26_Retrospective/data/raw/hsoc_measles_wastewater_2026.RDS`),
-  which the paper describes as available on request;
+Two sets of files came from a collaborator and not from a public download. They are in the repository:
+
 - the 123 daily AirNow grids as converted by C. Sinai (`pipelines/AQI26_Retrospective/data/raw/rasters/`, 306 MB) and
   his venue extraction (`pipelines/AQI26_Retrospective/data/raw/cyrus/`); without the grids the smoke chain says so
   and uses the series built from them at the last full run;
 - his extraction of the norovirus series of the two Los Angeles County plants
   (`pipelines/NORO26_Retrospective/data/external/LA_County_Norovirus_GII_WastewaterSCAN_2025_2026.csv`), used only as
   a cross-check of the public pull.
-
-Removing a file in a later commit does not remove it from the history. If one of these is not to be public, publish
-from a fresh history.
 
 ## Licence
 

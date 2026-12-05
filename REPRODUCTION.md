@@ -141,6 +141,25 @@ formats what the earlier steps wrote and computes nothing.
 
 The five checks of `tools/check.py` pass.
 
+## Check of 5 December 2026: the measles chain with and without the HSOC compilation
+
+The HSOC measles wastewater compilation and the two tables with one row per sample left the repository (see
+`CHANGELOG.md`). Steps 00, 03b, 08, 09, 11, 12, and 13 of the measles chain, which is every step that reads a
+wastewater file and the rest of `run_all.sh --downstream`, were run with the changed code in two scratch copies:
+one with the compilation in place, one without it and without the two tables.
+
+- *With the compilation.* Every file is identical, byte for byte, to the one held before the change, `tex/numbers.tex`
+  and the three `trends_decision*` figures included (their strip of Los Angeles County samples is now drawn from the
+  counts by day). The exceptions are `data/PROVENANCE.md` (clock times), `data/raw/MANIFEST.json` (one licence line
+  reworded and the mark `on_request`), and the sample table, which differs in its gzip header only. New files:
+  `wastewater_la_daily.csv` and `wastewater_summary.json`.
+- *Without it.* Step 00 reports the file as absent and goes on, step 03b keeps its six summaries, step 09 keeps
+  `figures/wastewater_signal.*`, and every other file comes out identical to the run with the compilation
+  (`data/PROVENANCE.md` aside).
+
+The engine (step 05), the sensitivity analysis (step 10), and the stress test (step 14) read no file with single
+samples and were not rerun.
+
 ## What this does not show
 
 The rebuild ran on one kind of machine, the same kind as the original runs. The seven files that agree only to

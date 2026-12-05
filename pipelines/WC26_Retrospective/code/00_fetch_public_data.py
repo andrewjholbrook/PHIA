@@ -127,7 +127,9 @@ MANUAL = [
                      "copies_per_pmmov, lod (CDC only). 36,935 rows, 830 plant identifiers, 50 states; "
                      "3,022 CDC rows repeat Verily samples and are removed by 03b_wastewater_signal.py.",
          licence="CDC: US Government work, public domain; Verily: published for public health use. "
-                 "Redistributed here as received from HSOC.",
+                 "The compilation is HSOC's. It is not in this repository and is available on request "
+                 "(data/README.md); the hash and size below are those of the file as received.",
+         on_request=True,
          use="Domestic measles landscape: state allocation of the US forecast by current "
              "wastewater detections, and the Los Angeles County sewershed signal used for "
              "reconciliation."),
@@ -149,9 +151,13 @@ def fetch(entry: dict, force: bool = False) -> None:
 def main(force: bool = False) -> None:
     for e in PUBLIC:
         fetch(e, force)
-    missing = [e for e in MANUAL if not (RAW / e["file"]).exists()]
+    absent = [e for e in MANUAL if not (RAW / e["file"]).exists()]
+    missing = [e for e in absent if not e.get("on_request")]
     for e in missing:
         log(f"MISSING   {e['file']} -- obtain manually from {e['url']}")
+    for e in absent:
+        if e.get("on_request"):      # not an error: the step that reads it keeps the summaries of the last full run
+            log(f"ABSENT    {e['file']} -- not in the repository, available on request (data/README.md)")
     # ---- manifest -------------------------------------------------------------
     manifest_path = RAW / "MANIFEST.json"
     old = json.load(open(manifest_path)) if manifest_path.exists() else {}
@@ -167,6 +173,10 @@ def main(force: bool = False) -> None:
             if prev.get("sha256") and prev["sha256"] != rec["sha256"]:
                 log(f"CHANGED   {e['file']}: sha256 differs from the recorded manifest")
                 rec["loaded"] = dt.date.today().isoformat()
+        elif e.get("on_request") and old.get(e["file"], {}).get("sha256"):
+            # the record of the file as it was received stays, so that a copy obtained on request can be checked against it
+            prev = old[e["file"]]
+            rec["sha256"], rec["bytes"], rec["loaded"] = prev["sha256"], prev["bytes"], prev["loaded"]
         else:
             rec["sha256"] = None
             rec["bytes"] = None

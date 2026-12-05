@@ -65,3 +65,13 @@ One line per file written by the pipeline (script, timestamp, shape, note). Rege
 | `data/processed/importation_timeseries_2026.csv` | `08_importation.py` | 2026-11-28 21:41 | 8 x 16 | as-issued monthly index, next 30 days |
 | `data/processed/importation_timeseries_la28.csv` | `08_importation.py` | 2026-11-28 21:41 | 244 x 13 | LA28 daily series, next 30 days |
 | `data/processed/sensitivity.csv` | `10_sensitivity.py` | 2026-11-28 21:47 | 16 x 8 | one-at-a-time sensitivity of the importation index |
+| `data/processed/wastewater_samples.csv.gz` | `03b_wastewater_signal.py` | 2026-12-05 14:53 | 33913 x 20 | HSOC measles wastewater samples with detection flag (local only) |
+| `data/processed/wastewater_repeated.csv` | `03b_wastewater_signal.py` | 2026-12-05 14:53 | 131 x 8 | CDC plants whose per-gram rows repeated Verily rows (removed) |
+| `data/processed/wastewater_state_monthly.csv` | `03b_wastewater_signal.py` | 2026-12-05 14:53 | 392 x 17 | state x issue month detection rates and allocation |
+| `data/processed/wastewater_state_shares.csv` | `03b_wastewater_signal.py` | 2026-12-05 14:53 | 392 x 12 | wastewater allocation in the subnational_shares schema |
+| `data/processed/wastewater_la_daily.csv` | `03b_wastewater_signal.py` | 2026-12-05 14:53 | 156 x 3 | Los Angeles County sewersheds: samples and detections by day |
+| `data/processed/wastewater_weekly.csv` | `03b_wastewater_signal.py` | 2026-12-05 14:53 | 124 x 6 | weekly detection rates |
+| `data/processed/importation_landscape.csv` | `08_importation.py` | 2026-12-05 14:53 | 6089 x 28 | expected infectious arrivals by scenario and origin airport |
+| `data/processed/importation_by_country.csv` | `08_importation.py` | 2026-12-05 14:53 | 656 x 12 | expected infectious arrivals by scenario and country |
+| `data/processed/importation_timeseries_2026.csv` | `08_importation.py` | 2026-12-05 14:53 | 8 x 16 | as-issued monthly index, next 30 days |
+| `data/processed/importation_timeseries_la28.csv` | `08_importation.py` | 2026-12-05 14:54 | 244 x 13 | LA28 daily series, next 30 days |

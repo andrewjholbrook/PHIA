@@ -24,6 +24,16 @@ for d in $CHAINS; do
   rm -f "$d"/tex/*
 done
 rm -rf WC26_Retrospective/data/interim; mkdir -p WC26_Retrospective/data/interim
+# The measles chain without the HSOC wastewater compilation, which is not in the repository (available on request): the
+# summaries that step 03b makes from it, and the one figure that needs single samples, cannot be rebuilt. They are carried
+# over from this repository, and the comparison then finds them unchanged.
+if [ ! -f WC26_Retrospective/data/raw/hsoc_measles_wastewater_2026.RDS ]; then
+  for f in wastewater_state_monthly.csv wastewater_state_shares.csv wastewater_weekly.csv wastewater_la_daily.csv wastewater_repeated.csv wastewater_summary.json; do
+    cp "$ROOT/pipelines/WC26_Retrospective/data/processed/$f" WC26_Retrospective/data/processed/
+  done
+  cp "$ROOT/pipelines/WC26_Retrospective/figures/wastewater_signal.pdf" "$ROOT/pipelines/WC26_Retrospective/figures/wastewater_signal.png" WC26_Retrospective/figures/
+  echo "no HSOC compilation here: its six summaries and figures/wastewater_signal.* are carried over, not rebuilt"
+fi
 echo "clean copy in $WORK/pipelines: $(find . -type f | wc -l) files of code and raw inputs"
 if [ "${PHIA_REBUILD_DRY:-0}" = 1 ]; then echo "dry run: stopping before the rebuild"; exit 0; fi
 for d in $CHAINS; do

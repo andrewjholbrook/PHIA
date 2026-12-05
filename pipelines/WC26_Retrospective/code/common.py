@@ -119,6 +119,22 @@ def write_csv(df: pd.DataFrame, path: os.PathLike, note: str = "") -> None:
         f"({len(df)} rows, {df.shape[1]} cols)")
 
 
+def keep_file(path: os.PathLike, note: str = "") -> None:
+    """Record in data/PROVENANCE.md that ``path`` was not written in this run: the file of the last full run is kept."""
+    path = pathlib.Path(path)
+    script = pathlib.Path(sys.argv[0]).name if sys.argv and sys.argv[0] else "interactive"
+    prov = ROOT / "data" / "PROVENANCE.md"
+    new = not prov.exists()
+    with open(prov, "a") as fh:
+        if new:
+            fh.write("# Provenance log\n\nOne line per file written by the pipeline "
+                     "(script, timestamp, shape, note). Regenerated in full by `run_all.sh`.\n\n"
+                     "| file | script | written | rows x cols | note |\n|---|---|---|---|---|\n")
+        rel = path.relative_to(ROOT) if ROOT in path.parents else path
+        fh.write(f"| `{rel}` | `{script}` | kept, not written | | {note} |\n")
+    log(f"kept {path.relative_to(ROOT) if ROOT in path.parents else path}")
+
+
 def reset_provenance() -> None:
     """Delete data/PROVENANCE.md so that a full re-run starts a clean log."""
     prov = ROOT / "data" / "PROVENANCE.md"
